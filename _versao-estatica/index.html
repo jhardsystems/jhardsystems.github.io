@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-PT" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JHARD Systems: sistemas e software à medida para empresas</title>
+<meta name="description" content="Sites, marcações online, formulários de pedido e painéis de gestão desenvolvidos pela JHARD Systems a partir da forma como cada empresa trabalha.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JHARD Systems: sistemas e software à medida para empresas">
+<meta property="og:description" content="Sites, marcações online, formulários de pedido e painéis de gestão para empresas.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f4">
+<!-- <link rel="canonical" href="https://[domínio da JHARD Systems]/"> : ativar quando o domínio existir -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f7f4; --p-surface: #ecece6; --p-ink: #0e1116; --p-muted: #626a77;
+  --p-accent: #2f5bff; --p-accent-ink: #f7f7f4; --p-action: #2f5bff; --p-action-ink: #f7f7f4;
+  --p-inv-bg: #0e1116; --p-inv-surface: #1b1e23; --p-inv-ink: #f7f7f4; --p-inv-muted: #949697;
+  --p-inv-accent: #2f5bff; --p-inv-accent-ink: #f7f7f4; --p-inv-action: #2f5bff; --p-inv-action-ink: #f7f7f4;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<style>
+  /* o logótipo da JHARD (a mesma marca da proposta: J e H em traço sobre cobalto) */
+  .jh-mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 22%; background: var(--p-accent); flex: none; }
+  .jh-mark svg { width: 22px; height: 22px; }
+  /* as capturas dos projetos: mostradas do topo, sem cortar o cabeçalho do site */
+  /* capturas inteiras sobre o painel, sem cortes: janela com 1px de linha */
+  .shot__img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); border: 1px solid var(--line); background: #fff; }
+  /* hero: dois sites no computador e um no telemóvel */
+  .showcase { position: absolute; inset: 0; padding: clamp(16px, 3vw, 40px); }
+  .showcase__desk { position: relative; z-index: 1; display: block; width: 86%; height: auto; border-radius: var(--r-sm); border: 1px solid var(--line); }
+  .showcase__desk--2 { width: 62%; margin: clamp(12px, 2vw, 28px) 0 0 6%; z-index: 0; }
+  .showcase__phone { position: absolute; z-index: 2; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px); width: 29%; max-width: 190px; height: auto; border-radius: clamp(12px, 2vw, 24px); border: clamp(4px, .6vw, 7px) solid var(--p-ink); }
+  /* o telemóvel do processo */
+  .device img { display: block; width: auto; height: min(600px, 62vh); aspect-ratio: 390 / 844; object-fit: cover; object-position: 50% 0; border-radius: 28px; border: 8px solid var(--p-ink); }
+  .project__facts { margin: var(--s-6) 0 0; display: grid; gap: var(--s-4); }
+  .project__facts dt { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+  .project__facts dd { margin: var(--s-1) 0 0; }
+  .project__facts ul { margin: 0; padding-left: 0; list-style: none; }
+  .project__state { display: inline-block; margin-top: var(--s-3); font-size: var(--t-label); font-weight: 500; color: var(--p-ink); }
+  .project h3 { font-size: var(--t-card); }
+  .project .frame--fill { min-height: 520px; }
+  @media (max-width: 639px) { .project .frame--fill { min-height: 0; } }
+  @media (max-width: 639px) { .showcase__desk { width: 100%; } .showcase__desk--2, .showcase__phone { display: none; } }
+  /* os três exemplos: pequenas interfaces desenhadas em HTML */
+  .ex { margin-top: var(--s-5); height: 216px; border-radius: var(--r-md); background: var(--p-bg); border: 1px solid var(--line); padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); font-size: 14px; overflow: hidden; }
+  .ex__chips { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+  .ex__chip { padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+  .ex__row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .ex__pill { font-size: 13px; font-weight: 500; padding: 2px 10px; border-radius: 99px; background: var(--p-surface); }
+  .ex__pill--new { background: var(--p-accent); color: var(--p-accent-ink); }
+  .ex__days { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); }
+  .ex__day b { display: block; font-weight: 500; margin-bottom: var(--s-2); }
+  .ex__slot { display: block; text-align: center; padding: 5px 0; margin-bottom: 6px; border-radius: 6px; border: 1px solid var(--p-accent); color: var(--p-ink); }
+  .ex__slot--off { border-color: var(--line); color: var(--muted); text-decoration: line-through; background: var(--p-surface); }
+  .ex__sum dt { font-size: 13px; color: var(--muted); }
+  .ex__sum dd { margin: 0 0 var(--s-2); }
+  @media (max-width: 639px) { .device img { height: 420px; } }
+</style>
+</head>
+<body>
+<!-- type: service (JHARD Systems: desenvolvimento de sistemas e software à medida, contratado por empresas)
+     deal: hero split, nav mega, close type, footer columns (footer-visit dado, sem morada: trocado), rhythm space,
+     buttons arrow, mark: o logótipo da própria marca (proposta JH-2026-001), cores da marca via start.mjs brand
+     moments: word-highlight em #metodo -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar para o conteúdo</a>
+    <a class="nav__logo" href="#top" aria-label="JHARD Systems, início"><span class="jh-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 10v19a7 7 0 0 1-7 7" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><path d="M26 10v26M38 10v26M26 23h12" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg></span>JHARD Systems</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#servicos">Serviços <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Para os seus clientes</p>
+              <a href="#servicos">Sites de empresa<span>Serviços, portefólio e contactos</span></a>
+              <a href="#servicos">Marcações online<span>Horas livres, sem telefonemas</span></a>
+              <a href="#servicos">Pedidos de orçamento<span>Dados certos, já organizados</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Gestão e manutenção</p>
+              <a href="#servicos">Painéis de gestão<span>Registos, estados e listas</span></a>
+              <a href="#servicos">Manutenção<span>Alojamento, cópias e alterações</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#projetos">
+              <div class="panel"><img class="frame__img" src="img/doublea-servicos.webp" width="1440" height="850" alt="Lista de serviços da barbearia DoubleA" loading="lazy"></div>
+              <span class="t-card">DoubleA</span>
+              <span class="t-small muted">Marcações online sem conta</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#projetos">Projetos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#exemplos">Exemplos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#processo">Processo</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#orcamento">Pedir orçamento</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>2 projetos desenvolvidos em 2026</p>
+        <h1 id="hero-h">Sistemas à medida para empresas</h1>
+        <p class="hero__lead">Sites, marcações online, formulários de pedido e painéis de gestão, desenhados a partir da forma como a sua empresa já trabalha, da primeira conversa à publicação.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#orcamento">Pedir orçamento<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#projetos">Ver os projetos</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <div class="showcase">
+          <img class="showcase__desk" src="img/oliver-inicio.webp" width="1440" height="900" alt="Página inicial do site da Oliver Painting no computador" fetchpriority="high" data-source="client" data-subject="site Oliver Painting">
+          <img class="showcase__desk showcase__desk--2" src="img/doublea-marcacao.webp" width="1440" height="600" alt="Os quatro passos da marcação online da barbearia DoubleA" data-source="client" data-subject="sistema de marcações DoubleA">
+          <img class="showcase__phone" src="img/oliver-telemovel.webp" width="780" height="1688" alt="O site da Oliver Painting num telemóvel" data-source="client" data-subject="site Oliver Painting no telemóvel">
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="servicos" aria-labelledby="servicos-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="servicos-h">Serviços para empresas. <span class="muted">Cada um parte do trabalho feito à mão.</span></h2>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Sites de empresa</span><p>Serviços, portefólio e contactos, rápidos no telemóvel e prontos para o Google.</p></li>
+          <li><span class="rows__name">Marcações online</span><p>O cliente escolhe o serviço e uma hora livre; a equipa gere a agenda num painel.</p></li>
+          <li><span class="rows__name">Pedidos de orçamento</span><p>Um formulário recolhe sempre os mesmos dados e entrega-os prontos a responder, por exemplo no WhatsApp.</p></li>
+          <li><span class="rows__name">Painéis de gestão</span><p>Registos e estados no lugar de folhas de cálculo e cadernos.</p></li>
+          <li><span class="rows__name">Alojamento e manutenção</span><p>Domínio, SSL, cópias de segurança e alterações depois da entrega.</p></li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <div class="frame frame--fill">
+          <img class="shot__img" src="img/oliver-portefolio.webp" width="1440" height="900" alt="Página de portefólio do site da Oliver Painting, com filtros por tipo de obra" loading="lazy" data-source="client" data-subject="site Oliver Painting">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="metodo" data-moment="word-highlight" aria-label="Método de trabalho">
+    <div class="wrap">
+      <p class="t-label">Como cada sistema começa</p>
+      <p class="mo-wh__text">Antes de escrever código, a JHARD Systems quer perceber como o trabalho é feito hoje: quem recebe o pedido, onde fica anotado e o que se perde pelo caminho. O sistema é desenhado a partir daí, <strong>não de um modelo pronto</strong>.</p>
+    </div>
+  </section>
+
+  <!-- PROJETOS: um bloco por projeto (texto em span-5, captura em span-6 start-7).
+       Para acrescentar um projeto, copie um <div class="grid grid--top project"> e altere nome, estado,
+       objetivo, problema, funcionalidades, tecnologias e a captura em img/. -->
+  <section class="section g2" id="projetos" aria-labelledby="projetos-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="projetos-h">Projetos recentes. <span class="muted">Dois sistemas desenvolvidos em 2026.</span></h2>
+        </div>
+        <div class="grid grid--top project">
+          <div class="span-5">
+            <h3>DoubleA, site e marcações para uma barbearia em Braga</h3>
+            <span class="project__state">Pronto para revisão, ainda não publicado</span>
+            <dl class="project__facts">
+              <div><dt>Problema</dt><dd>Marcar um corte sem telefonar nem criar conta, e dar à equipa um sítio para gerir a agenda.</dd></div>
+              <div><dt>Funcionalidades</dt><dd><ul><li>Marcação em quatro passos, só com horas livres</li><li>Proteção contra marcações sobrepostas</li><li>Painel de serviços, horários e indisponibilidades</li></ul></dd></div>
+              <div><dt>Tecnologias</dt><dd>PHP 8.2, MySQL, HTML, CSS e JavaScript sem bibliotecas</dd></div>
+            </dl>
+          </div>
+          <div class="span-6 start-7">
+            <div class="frame frame--fill">
+              <img class="shot__img" src="img/doublea-servicos.webp" width="1440" height="850" alt="Lista de serviços da DoubleA com duração e preço provisório de cada um" loading="lazy" data-source="client" data-subject="site DoubleA">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid--top project">
+        <div class="span-5">
+          <h3>Oliver Painting, site de uma empresa de pintura em Braga</h3>
+          <span class="project__state">Pronto para revisão, ainda não publicado</span>
+          <dl class="project__facts">
+            <div><dt>Problema</dt><dd>Mostrar serviços e obras e receber pedidos de orçamento com todos os dados de que a empresa precisa.</dd></div>
+            <div><dt>Funcionalidades</dt><dd><ul><li>Formulário que prepara a mensagem no WhatsApp</li><li>Portefólio com filtros e página por projeto</li><li>Títulos, sitemap e dados para pesquisas locais</li></ul></dd></div>
+            <div><dt>Tecnologias</dt><dd>React 19, Vite, TypeScript e Tailwind CSS 4</dd></div>
+          </dl>
+        </div>
+        <div class="span-6 start-7">
+          <div class="frame frame--fill">
+            <img class="shot__img" src="img/oliver-orcamento.webp" width="1440" height="545" alt="Formulário de orçamento da Oliver Painting ao lado da pré-visualização da mensagem de WhatsApp" loading="lazy" data-source="client" data-subject="site Oliver Painting">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exemplos" aria-labelledby="exemplos-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="exemplos-h">Três tarefas que um sistema simplifica. <span class="muted">Situações comuns em empresas de serviços.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card span-4">
+          <h3>Organiza pedidos dispersos</h3>
+          <p>Pedidos que chegam por telefone, email e mensagens passam a entrar por um só formulário, com os mesmos campos e um estado.</p>
+          <div class="ex" role="img" aria-label="Pedidos vindos de telefone, email e WhatsApp numa só lista, cada um com o seu estado">
+            <div class="ex__chips"><span class="ex__chip">Telefone</span><span class="ex__chip">Email</span><span class="ex__chip">WhatsApp</span></div>
+            <div><div class="ex__row"><span>Pedido 12</span><span class="ex__pill ex__pill--new">Novo</span></div>
+            <div class="ex__row"><span>Pedido 11</span><span class="ex__pill">Em análise</span></div>
+            <div class="ex__row"><span>Pedido 10</span><span class="ex__pill">Respondido</span></div></div>
+          </div>
+        </article>
+        <article class="card span-4">
+          <h3>Tira confirmações das mãos da equipa</h3>
+          <p>O cliente vê as horas livres sem telefonar e recebe uma referência. O sistema impede duas marcações à mesma hora.</p>
+          <div class="ex" role="img" aria-label="Agenda de três dias em que só as horas livres podem ser escolhidas">
+            <div class="ex__days">
+              <div class="ex__day"><b>Terça</b><span class="ex__slot ex__slot--off">09:30</span><span class="ex__slot">10:00</span><span class="ex__slot ex__slot--off">10:30</span></div>
+              <div class="ex__day"><b>Quarta</b><span class="ex__slot">09:30</span><span class="ex__slot ex__slot--off">10:00</span><span class="ex__slot">10:30</span></div>
+              <div class="ex__day"><b>Quinta</b><span class="ex__slot ex__slot--off">09:30</span><span class="ex__slot ex__slot--off">10:00</span><span class="ex__slot">10:30</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="card span-4">
+          <h3>Responde com a informação à frente</h3>
+          <p>Quem atende vê o serviço pedido, a localização e as notas do cliente antes de responder, sem ter de voltar a perguntar.</p>
+          <div class="ex" role="img" aria-label="Resumo de um pedido com serviço, localização e notas do cliente">
+            <dl class="ex__sum"><dt>Serviço</dt><dd>Pintura de interiores</dd><dt>Localização</dt><dd>Guimarães</dd><dt>Notas</dt><dd>Duas divisões, teto com fissuras</dd></dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="processo" style="--hm: 2" aria-labelledby="processo-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="processo-h">O processo em 4 passos. <span class="muted">Sabe sempre o que vem a seguir.</span></h2>
+        </div>
+        <ol class="rows">
+          <li><span class="rows__name">1. Conversa</span><p>Explica o que quer resolver, por WhatsApp, chamada ou email.</p></li>
+          <li><span class="rows__name">2. Proposta escrita</span><p>Recebe o que será feito, o preço e o que fica incluído, antes de começar.</p></li>
+          <li><span class="rows__name">3. Desenvolvimento</span><p>Vê versões de pré-visualização no computador e no telemóvel e pede ajustes.</p></li>
+          <li><span class="rows__name">4. Publicação e acompanhamento</span><p>O sistema fica no seu domínio, com um guia técnico; a manutenção mensal é opcional.</p></li>
+        </ol>
+      </div>
+      <div class="span-6 start-7">
+        <div class="frame frame--fill device">
+          <img src="img/oliver-telemovel-orcamento.webp" width="780" height="1688" alt="Formulário de pedido de orçamento da Oliver Painting num telemóvel" loading="lazy" data-source="client" data-subject="site Oliver Painting no telemóvel">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="orcamento" style="--hm: 2" aria-labelledby="orcamento-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="orcamento-h">Pedir orçamento. <span class="muted">Descreva o que precisa em poucas linhas.</span></h2>
+        </div>
+        <p>O pedido abre no seu programa de email, já preenchido. Se preferir, escreva diretamente por WhatsApp.</p>
+        <p><a class="link" href="https://wa.me/351928411213?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20%C3%A0%20JHARD%20Systems." target="_blank" rel="noopener">Escrever no WhatsApp</a></p>
+        <div class="faq">
+          <div class="faq__item"><h3>Quanto custa um sistema?</h3><p>Depende do que tem de fazer. O preço fica escrito na proposta, antes de qualquer trabalho começar.</p></div>
+          <div class="faq__item"><h3>Posso atualizar o conteúdo depois?</h3><p>Sim. Cada projeto é entregue com um guia; com a manutenção mensal, as alterações são feitas pela JHARD Systems, a pedido.</p></div>
+        </div>
+      </div>
+      <div class="span-6 start-7">
+        <!-- sem serviço de formulários: o envio abre o email (mailto). Para receber sem abrir o email,
+             crie um endpoint (ex.: Formspree) e coloque o endereço em data-endpoint. -->
+        <form class="form" action="mailto:joaohenriqueaalves@gmail.com?subject=Pedido%20de%20or%C3%A7amento%20-%20JHARD%20Systems" method="post" enctype="text/plain" data-endpoint="" data-sent="O seu pedido de orçamento foi enviado." novalidate>
+          <div class="field"><label for="f-name">Nome</label>
+            <input id="f-name" name="nome" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Escreva o seu nome.</p></div>
+          <div class="field"><label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Escreva um email com @, como nome@empresa.pt.</p></div>
+          <div class="field field--full"><label for="f-company">Empresa (opcional)</label>
+            <input id="f-company" name="empresa" type="text" autocomplete="organization"></div>
+          <div class="field field--full"><label for="f-need">O que precisa</label>
+            <textarea id="f-need" name="pedido" required aria-describedby="f-need-err"></textarea>
+            <p class="field__error" id="f-need-err" hidden>Descreva em poucas linhas o que quer resolver.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Pedir orçamento</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted">Os dados servem apenas para responder ao pedido. <a class="link" href="privacidade.html">Privacidade</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Uma proposta escrita para o seu processo</h2>
+        <p>Conte como o trabalho é feito hoje; a proposta diz o que será feito e o preço.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#orcamento">Pedir orçamento<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top" aria-label="JHARD Systems, início"><span class="jh-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 10v19a7 7 0 0 1-7 7" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><path d="M26 10v26M38 10v26M26 23h12" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg></span>JHARD Systems</a>
+          <p class="footer__lede">Sistemas e software à medida para empresas.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Serviços</h3><ul><li><a href="#servicos">Serviços</a></li><li><a href="#metodo">Método</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Projetos</h3><ul><li><a href="#projetos">Projetos</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Exemplos</h3><ul><li><a href="#exemplos">Exemplos</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Processo</h3><ul><li><a href="#processo">Processo</a></li><li><a href="#orcamento">Orçamento</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 JHARD Systems</span>
+        <a href="privacidade.html">Privacidade</a>
+        <div class="socials"></div>
+        <span class="credits">Capturas de projetos da JHARD Systems; fotografias nelas via Unsplash</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Ações rápidas">
+  <a class="btn btn--primary" href="#orcamento">Pedir orçamento</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
