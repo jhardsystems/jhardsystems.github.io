@@ -361,3 +361,18 @@ button { font: inherit; color: inherit; }
   .btn, .card, .link, .svc__text { transition: none; }
   .card:hover, .btn--primary:hover { transform: none; }
 }
+
+/* ---------- botão de idioma PT | EN ---------- */
+.lang { display: inline-flex; align-items: center; gap: 2px; height: 40px; padding: 3px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.lang span { display: grid; place-items: center; min-width: 34px; height: 32px; border-radius: 99px; color: var(--muted); transition: background .2s var(--ease), color .2s var(--ease); }
+.lang span.is-on { background: var(--ink); color: #fff; }
+.lang:hover span:not(.is-on) { color: var(--ink); }
+.header__lang { margin-left: auto; }
+.header__lang + .header__cta { margin-left: 0; }
+.project__links { margin-top: 32px; }
+@media (max-width: 639px) {
+  .header__lang { height: 44px; }
+  .header__toggle { margin-left: 8px; }
+}
+.logo { white-space: nowrap; }
+@media (max-width: 639px) { .logo { font-size: 17px; gap: 8px; } .logo .mark { width: 28px !important; height: 28px !important; } }

@@ -1,23 +1,20 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Logo from "./Logo";
+import { LangToggle, useCopy } from "../i18n";
 
-const links = [
-  { id: "caos", label: "Como funciona" },
-  { id: "servicos", label: "Serviços" },
-  { id: "setores", label: "Setores" },
-  { id: "projetos", label: "Projetos" },
-  { id: "processo", label: "Processo" },
-];
+const ids = ["caos", "servicos", "setores", "projetos", "processo"] as const;
 
 export default function Header() {
+  const { c } = useCopy();
+  const links = ids.map((id) => ({ id, label: c.nav.links[id] }));
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   // marca no menu a secção que está no ecrã
   useEffect(() => {
-    const els = links.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" },
@@ -40,9 +37,9 @@ export default function Header() {
   return (
     <header className={`header${scrolled ? " is-scrolled" : ""}`}>
       <div className="wrap header__bar">
-        <a className="skip-link" href="#top">Saltar para o conteúdo</a>
+        <a className="skip-link" href="#top">{c.nav.skip}</a>
         <Logo />
-        <nav className="header__nav" aria-label="Principal">
+        <nav className="header__nav" aria-label={c.nav.main}>
           {links.map((l) => (
             <a key={l.id} href={`#${l.id}`} className="header__link" aria-current={active === l.id ? "true" : undefined}>
               {l.label}
@@ -50,8 +47,9 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <a className="btn btn--primary header__cta" href="#orcamento">Pedir orçamento</a>
-        <button className="header__toggle" type="button" aria-expanded={open} aria-controls="menu-movel" aria-label={open ? "Fechar menu" : "Abrir menu"} onClick={() => setOpen(!open)}>
+        <LangToggle className="header__lang" />
+        <a className="btn btn--primary header__cta" href="#orcamento">{c.nav.cta}</a>
+        <button className="header__toggle" type="button" aria-expanded={open} aria-controls="menu-movel" aria-label={open ? c.nav.close : c.nav.open} onClick={() => setOpen(!open)}>
           <span className={`burger${open ? " is-open" : ""}`} aria-hidden="true"><i /><i /></span>
         </button>
       </div>
@@ -60,7 +58,7 @@ export default function Header() {
           <motion.nav
             id="menu-movel"
             className="sheet"
-            aria-label="Menu"
+            aria-label={c.nav.menu}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -72,7 +70,7 @@ export default function Header() {
                 {l.label}
               </motion.a>
             ))}
-            <a className="btn btn--primary btn--block" href="#orcamento">Pedir orçamento</a>
+            <a className="btn btn--primary btn--block" href="#orcamento">{c.nav.cta}</a>
           </motion.nav>
         )}
       </AnimatePresence>

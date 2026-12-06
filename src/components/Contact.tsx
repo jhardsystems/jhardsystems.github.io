@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { contact, faqs, waLink } from "../data";
+import { contact, waLink } from "../data";
 import Reveal from "./Reveal";
 import { Arrow } from "./Hero";
+import { useCopy } from "../i18n";
+import type { Copy } from "../copy";
 
 type Fields = { nome: string; email: string; empresa: string; pedido: string };
 type Errors = Partial<Record<keyof Fields, string>>;
@@ -10,27 +12,29 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 const empty: Fields = { nome: "", email: "", empresa: "", pedido: "" };
 
-function validate(f: Fields): Errors {
+function validate(f: Fields, t: Copy["contact"]["errors"]): Errors {
   const e: Errors = {};
-  if (f.nome.trim().length < 2) e.nome = "Escreva o seu nome.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "Escreva um email com @, como nome@empresa.pt.";
-  if (f.pedido.trim().length < 10) e.pedido = "Descreva em poucas linhas o que quer resolver.";
+  if (f.nome.trim().length < 2) e.nome = t.nome;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = t.email;
+  if (f.pedido.trim().length < 10) e.pedido = t.pedido;
   return e;
 }
 
-function message(f: Fields) {
+function message(f: Fields, m: Copy["contact"]["msg"]) {
   return [
-    "Olá! Gostaria de pedir um orçamento à JHARD Systems.",
+    m.hello,
     "",
-    `Nome: ${f.nome.trim() || "…"}`,
-    `Email: ${f.email.trim() || "…"}`,
-    `Empresa: ${f.empresa.trim() || "Não indicada"}`,
+    `${m.name}: ${f.nome.trim() || "…"}`,
+    `${m.email}: ${f.email.trim() || "…"}`,
+    `${m.company}: ${f.empresa.trim() || m.none}`,
     "",
-    `O que preciso: ${f.pedido.trim() || "…"}`,
+    `${m.need}: ${f.pedido.trim() || "…"}`,
   ].join("\n");
 }
 
 export default function Contact() {
+  const { c } = useCopy();
+  const t = c.contact;
   const [f, setF] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -43,7 +47,7 @@ export default function Contact() {
   };
 
   const check = () => {
-    const e = validate(f);
+    const e = validate(f, t.errors);
     setErrors(e);
     const first = Object.keys(e)[0];
     if (first) document.getElementById(`f-${first}`)?.focus();
@@ -71,12 +75,12 @@ export default function Contact() {
 
   const openWhatsApp = () => {
     if (!check()) return;
-    window.open(waLink(message(f)), "_blank", "noopener");
+    window.open(waLink(message(f, t.msg)), "_blank", "noopener");
   };
 
-  const field = (k: keyof Fields, label: string, props: Record<string, unknown> = {}, area = false) => (
+  const field = (k: keyof Fields, props: Record<string, unknown> = {}, area = false) => (
     <div className={`field${area ? " field--full" : ""}`}>
-      <label htmlFor={`f-${k}`}>{label}</label>
+      <label htmlFor={`f-${k}`}>{t.labels[k]}</label>
       {area ? (
         <textarea id={`f-${k}`} name={k} value={f[k]} onChange={set(k)} rows={5} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `f-${k}-err` : undefined} {...props} />
       ) : (
@@ -85,7 +89,7 @@ export default function Contact() {
       <AnimatePresence>
         {errors[k] && (
           <motion.p id={`f-${k}-err`} className="field__error" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-            {errors[k]}
+            {t.errors[k as "nome" | "email" | "pedido"]}
           </motion.p>
         )}
       </AnimatePresence>
@@ -98,19 +102,17 @@ export default function Contact() {
         <div>
           <Reveal>
             <h2 id="orcamento-h">
-              Pedir orçamento. <span className="muted">Descreva o que precisa em poucas linhas.</span>
+              {t.h} <span className="muted">{t.muted}</span>
             </h2>
           </Reveal>
-          <p className="body">
-            Envie pelo formulário ou abra a mesma mensagem no WhatsApp. A resposta chega ao email que indicar.
-          </p>
+          <p className="body">{t.body}</p>
           <p>
-            <a className="link" href={waLink("Olá, gostaria de pedir um orçamento à JHARD Systems.")} target="_blank" rel="noopener">
+            <a className="link" href={waLink(t.waHello)} target="_blank" rel="noopener">
               WhatsApp {contact.whatsappLabel} <Arrow />
             </a>
           </p>
           <div className="faq">
-            {faqs.map((q) => (
+            {t.faqs.map((q) => (
               <div key={q.q} className="faq__item">
                 <h3>{q.q}</h3>
                 <p>{q.a}</p>
@@ -121,32 +123,32 @@ export default function Contact() {
 
         <div className="form-card">
           <form className="form" onSubmit={onSubmit} noValidate>
-            {field("nome", "Nome", { autoComplete: "name", required: true })}
-            {field("email", "Email", { type: "email", autoComplete: "email", inputMode: "email", required: true })}
-            {field("empresa", "Empresa (opcional)", { autoComplete: "organization" })}
-            {field("pedido", "O que precisa", { required: true, placeholder: "Ex.: recebemos marcações por telefone e queremos que os clientes marquem online." }, true)}
+            {field("nome", { autoComplete: "name", required: true })}
+            {field("email", { type: "email", autoComplete: "email", inputMode: "email", required: true })}
+            {field("empresa", { autoComplete: "organization" })}
+            {field("pedido", { required: true, placeholder: t.placeholder }, true)}
             <div className="hp" aria-hidden="true">
-              <label htmlFor="f-website">Não preencher</label>
+              <label htmlFor="f-website">{t.honeypot}</label>
               <input id="f-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
             </div>
             <div className="btn-row field--full">
               <button className="btn btn--primary" type="submit" disabled={status === "sending"}>
-                {status === "sending" ? "A enviar…" : "Pedir orçamento"} <Arrow />
+                {status === "sending" ? t.sending : t.send} <Arrow />
               </button>
-              <button className="btn btn--ghost" type="button" onClick={openWhatsApp}>Enviar pelo WhatsApp</button>
+              <button className="btn btn--ghost" type="button" onClick={openWhatsApp}>{t.whatsapp}</button>
             </div>
             <p className="form__status field--full" role="status">
-              {status === "sent" && "O seu pedido de orçamento foi enviado. A resposta segue para o email indicado."}
-              {status === "error" && "Não foi possível enviar agora. O texto continua no formulário: tente de novo ou use o WhatsApp."}
+              {status === "sent" && t.sent}
+              {status === "error" && t.failed}
             </p>
             <p className="small muted field--full">
-              Os dados servem apenas para responder ao pedido. <a className="link" href="privacidade.html">Privacidade</a>
+              {t.privacy} <a className="link" href="privacidade.html">{t.privacyLink}</a>
             </p>
           </form>
           {/* pré-visualização ao vivo da mensagem, como no projeto Oliver Painting */}
           <div className="preview" aria-hidden="true">
-            <div className="preview__head"><span className="mark-dot">JH</span>Pré-visualização da mensagem</div>
-            <pre className="preview__bubble">{message(f)}</pre>
+            <div className="preview__head"><span className="mark-dot">JH</span>{t.preview}</div>
+            <pre className="preview__bubble">{message(f, t.msg)}</pre>
           </div>
         </div>
       </div>

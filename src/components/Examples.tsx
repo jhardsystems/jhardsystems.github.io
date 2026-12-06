@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import Reveal from "./Reveal";
+import { useCopy } from "../i18n";
 
 // Três pequenas interfaces que mostram, a funcionar, o que um sistema muda no dia a dia.
 // Só animam enquanto estão no ecrã e param com "reduzir movimento".
@@ -58,15 +59,15 @@ function useTick(live: boolean, ms: number) {
   return t;
 }
 
-const channels = ["Telefone", "Email", "WhatsApp"];
-const states = ["Novo", "Em análise", "Respondido"];
 
 export function Inbox({ live }: { live: boolean }) {
+  const { c } = useCopy();
+  const { channels, states } = c.widgets;
   const t = useTick(live, 2400);
   const top = 12 + t;
   const rows = [0, 1, 2].map((k) => ({ n: top - k, state: states[k], from: channels[(top - k) % 3] }));
   return (
-    <div className="ui" role="img" aria-label="Pedidos vindos de telefone, email e WhatsApp numa só lista, cada um com o seu estado">
+    <div className="ui" role="img" aria-label={c.widgets.inboxLabel}>
       <div className="ui__chips">
         {channels.map((c, k) => (
           <span key={c} className={`ui__chip${(top % 3) === k ? " is-on" : ""}`}>{c}</span>
@@ -76,8 +77,8 @@ export function Inbox({ live }: { live: boolean }) {
         <AnimatePresence initial={false} mode="popLayout">
           {rows.map((r) => (
             <motion.li key={r.n} layout initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
-              <span>Pedido {r.n} <small>· {r.from}</small></span>
-              <span className={`pill${r.state === "Novo" ? " pill--new" : ""}`}>{r.state}</span>
+              <span>{c.widgets.request} {r.n} <small>· {r.from}</small></span>
+              <span className={`pill${r.state === states[0] ? " pill--new" : ""}`}>{r.state}</span>
             </motion.li>
           ))}
         </AnimatePresence>
@@ -86,19 +87,20 @@ export function Inbox({ live }: { live: boolean }) {
   );
 }
 
-const days = ["Terça", "Quarta", "Quinta"];
 const hours = ["09:30", "10:00", "10:30"];
 const startTaken = new Set(["0-0", "0-2", "1-1", "2-0", "2-1"]);
 const freeOrder = ["0-1", "1-0", "1-2", "2-2"];
 
 export function Slots({ live }: { live: boolean }) {
+  const { c } = useCopy();
+  const days = c.widgets.days;
   const t = useTick(live, 1600);
   const step = t % (freeOrder.length + 2); // reserva uma a uma e depois recomeça
   const taken = new Set(startTaken);
   freeOrder.slice(0, Math.min(step, freeOrder.length)).forEach((k) => taken.add(k));
   const justBooked = step > 0 && step <= freeOrder.length ? freeOrder[step - 1] : "";
   return (
-    <div className="ui" role="img" aria-label="Agenda de três dias em que só as horas livres podem ser escolhidas">
+    <div className="ui" role="img" aria-label={c.widgets.slotsLabel}>
       <div className="ui__days">
         {days.map((d, di) => (
           <div key={d}>
@@ -124,19 +126,16 @@ export function Slots({ live }: { live: boolean }) {
   );
 }
 
-const fields: [string, string][] = [
-  ["Serviço", "Pintura de interiores"],
-  ["Localização", "Guimarães"],
-  ["Notas", "Duas divisões, teto com fissuras"],
-];
 
 export function Summary({ live }: { live: boolean }) {
+  const { c } = useCopy();
+  const fields = c.widgets.fields;
   const t = useTick(live, 90);
   const total = fields.reduce((n, [, v]) => n + v.length, 0);
   const cycle = total + 30; // escreve tudo, espera e recomeça
   let left = live ? t % cycle : total;
   return (
-    <div className="ui" role="img" aria-label="Resumo de um pedido com serviço, localização e notas do cliente">
+    <div className="ui" role="img" aria-label={c.widgets.summaryLabel}>
       <dl className="ui__sum">
         {fields.map(([k, v]) => {
           const shown = v.slice(0, Math.max(0, left));

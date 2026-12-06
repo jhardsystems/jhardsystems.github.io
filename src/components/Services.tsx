@@ -3,23 +3,26 @@ import { AnimatePresence, motion } from "motion/react";
 import { services } from "../data";
 import Reveal from "./Reveal";
 import { WindowBar } from "./Hero";
+import { useCopy } from "../i18n";
 
 // Lista de serviços: passar o rato, focar com o teclado ou tocar num serviço troca a captura à direita.
 export default function Services() {
   const [i, setI] = useState(0);
+  const { c } = useCopy();
   const s = services[i];
+  const t = c.services.items;
   return (
     <section className="section" id="servicos" aria-labelledby="servicos-h">
       <div className="wrap split">
         <div>
           <Reveal>
             <h2 id="servicos-h">
-              Serviços para empresas. <span className="muted">Cada um parte do trabalho feito à mão.</span>
+              {c.services.h} <span className="muted">{c.services.muted}</span>
             </h2>
           </Reveal>
           <ul className="svc" role="list">
-            {services.map((sv, k) => (
-              <li key={sv.name}>
+            {services.map((_sv, k) => (
+              <li key={k}>
                 <button
                   type="button"
                   className={`svc__item${k === i ? " is-active" : ""}`}
@@ -30,8 +33,8 @@ export default function Services() {
                 >
                   {k === i && <motion.span layoutId="svc-hl" className="svc__hl" transition={{ type: "spring", stiffness: 420, damping: 38 }} />}
                   <span className="svc__body">
-                    <span className="svc__name">{sv.name}</span>
-                    <span className="svc__text">{sv.text}</span>
+                    <span className="svc__name">{t[k].name}</span>
+                    <span className="svc__text">{t[k].text}</span>
                   </span>
                 </button>
               </li>
@@ -40,13 +43,13 @@ export default function Services() {
         </div>
         <div className="stage">
           <figure className="window window--stage">
-            <WindowBar label={s.name.toLowerCase()} />
+            <WindowBar label={t[i].name.toLowerCase()} />
             <div className="window__view">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.img
                   key={s.img}
                   src={s.img}
-                  alt={s.alt}
+                  alt={t[i].name}
                   loading="lazy"
                   initial={{ opacity: 0, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}

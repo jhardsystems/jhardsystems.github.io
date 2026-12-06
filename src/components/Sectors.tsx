@@ -2,9 +2,11 @@ import { useRef, useState, type PointerEvent } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { sectors, type Sector } from "../data";
 import Reveal from "./Reveal";
+import { useCopy } from "../i18n";
 
 // Setores: faixa horizontal com scroll e snap; cada imagem flutua e inclina-se para o rato.
 export default function Sectors() {
+  const { c } = useCopy();
   const track = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -24,24 +26,24 @@ export default function Sectors() {
       <div className="wrap section-head--row">
         <Reveal>
           <h2 id="setores-h">
-            Sistemas para o seu setor. <span className="muted">Lojas online, agendamentos, restaurantes, stands e muito mais.</span>
+            {c.sectors.h} <span className="muted">{c.sectors.muted}</span>
           </h2>
         </Reveal>
         <div className="sectors__nav">
-          <button type="button" className="round-btn" onClick={() => go(-1)} disabled={atStart} aria-label="Setor anterior">
+          <button type="button" className="round-btn" onClick={() => go(-1)} disabled={atStart} aria-label={c.sectors.prev}>
             <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M11 6H3M6.5 2.5 3 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          <button type="button" className="round-btn" onClick={() => go(1)} disabled={atEnd} aria-label="Setor seguinte">
+          <button type="button" className="round-btn" onClick={() => go(1)} disabled={atEnd} aria-label={c.sectors.next}>
             <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M1 6h8M5.5 2.5 9 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </div>
       </div>
-      <div className="sectors__track" ref={track} onScroll={onScroll} tabIndex={0} aria-label="Setores, deslize para o lado">
-        {sectors.map((s, i) => <SectorCard key={s.id} s={s} i={i} />)}
+      <div className="sectors__track" ref={track} onScroll={onScroll} tabIndex={0} aria-label={c.sectors.track}>
+        {sectors.map((s, i) => <SectorCard key={s.id} s={{ ...s, ...c.sectors.items[i] }} i={i} />)}
         <article className="sector sector--more">
-          <h3>E muito mais</h3>
-          <p>Imobiliárias, ginásios, escolas, clínicas, oficinas. Se o trabalho ainda passa por cadernos e mensagens soltas, há um sistema à medida para ele.</p>
-          <a className="btn btn--primary" href="#orcamento">Pedir orçamento</a>
+          <h3>{c.sectors.moreH}</h3>
+          <p>{c.sectors.moreText}</p>
+          <a className="btn btn--primary" href="#orcamento">{c.nav.cta}</a>
         </article>
       </div>
     </section>

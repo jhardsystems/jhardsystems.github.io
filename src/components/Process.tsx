@@ -1,10 +1,12 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
-import { steps } from "../data";
+import { useCopy } from "../i18n";
 import Reveal from "./Reveal";
 
 // A linha à esquerda dos passos enche-se à medida que a secção é lida.
 export default function Process() {
+  const { c } = useCopy();
+  const steps = c.process.steps;
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "end 0.55"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
@@ -14,7 +16,7 @@ export default function Process() {
         <div>
           <Reveal>
             <h2 id="processo-h">
-              O processo em 4 passos. <span className="muted">Sabe sempre o que vem a seguir.</span>
+              {c.process.h} <span className="muted">{c.process.muted}</span>
             </h2>
           </Reveal>
           <div className="steps" ref={ref}>
@@ -35,7 +37,7 @@ export default function Process() {
         <div className="stage stage--phone">
           <figure className="phone phone--static">
             <div className="phone__screen">
-              <img src="img/oliver-telemovel-orcamento.webp" width={780} height={1688} alt="Formulário de pedido de orçamento da Oliver Painting num telemóvel" loading="lazy" />
+              <img src="img/oliver-telemovel-orcamento.webp" width={780} height={1688} alt={c.process.phoneAlt} loading="lazy" />
             </div>
           </figure>
         </div>

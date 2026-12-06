@@ -3,22 +3,23 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Inbox, Slots, Summary } from "./Examples";
+import { useCopy } from "../i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
 // Fragmentos genéricos do dia a dia de uma empresa de serviços (sem nomes nem números reais).
-type Frag = { kind: "postit" | "call" | "wa" | "file" | "mail" | "note"; text: string; sub?: string; x: number; y: number; r: number };
+type Frag = { kind: "postit" | "call" | "wa" | "file" | "mail" | "note"; text?: string; sub?: string; x: number; y: number; r: number };
 const frags: Frag[] = [
-  { kind: "postit", text: "Ligar de volta", sub: "orçamento da cozinha", x: 8, y: 14, r: -7 },
-  { kind: "call", text: "Chamada perdida", sub: "agora mesmo", x: 70, y: 9, r: 4 },
-  { kind: "wa", text: "Olá! Tem vaga amanhã de manhã?", x: 27, y: 62, r: -3 },
-  { kind: "file", text: "orcamento_final_v3.xlsx", x: 60, y: 70, r: 6 },
-  { kind: "mail", text: "RE: RE: Pedido de orçamento", sub: "Sem resposta", x: 77, y: 40, r: -5 },
-  { kind: "postit", text: "Quinta 10h??", sub: "confirmar", x: 42, y: 8, r: 9 },
-  { kind: "note", text: "Marcações da semana", sub: "ver caderno", x: 4, y: 44, r: 5 },
-  { kind: "wa", text: "Já viram o meu pedido?", x: 82, y: 76, r: 3 },
-  { kind: "file", text: "clientes (cópia).xlsx", x: 14, y: 80, r: -8 },
-  { kind: "mail", text: "Onde está o orçamento?", x: 48, y: 36, r: -2 },
+  { kind: "postit", x: 8, y: 14, r: -7 },
+  { kind: "call", x: 70, y: 9, r: 4 },
+  { kind: "wa", x: 27, y: 62, r: -3 },
+  { kind: "file", x: 60, y: 70, r: 6 },
+  { kind: "mail", x: 77, y: 40, r: -5 },
+  { kind: "postit", x: 42, y: 8, r: 9 },
+  { kind: "note", x: 4, y: 44, r: 5 },
+  { kind: "wa", x: 82, y: 76, r: 3 },
+  { kind: "file", x: 14, y: 80, r: -8 },
+  { kind: "mail", x: 48, y: 36, r: -2 },
 ];
 
 const ico = {
@@ -48,20 +49,21 @@ function Fragment({ f }: { f: Frag }) {
 }
 
 function Dashboard({ live }: { live: boolean }) {
+  const { c } = useCopy();
   return (
     <div className="dash">
-      <div className="window__bar" aria-hidden="true"><i /><i /><i /><span>o seu sistema</span></div>
+      <div className="window__bar" aria-hidden="true"><i /><i /><i /><span>{c.chaos.system}</span></div>
       <div className="dash__grid">
         <div className="dash__panel">
-          <h3>Pedidos num só sítio</h3>
+          <h3>{c.chaos.panels[0]}</h3>
           <Inbox live={live} />
         </div>
         <div className="dash__panel">
-          <h3>Só horas livres</h3>
+          <h3>{c.chaos.panels[1]}</h3>
           <Slots live={live} />
         </div>
         <div className="dash__panel">
-          <h3>Tudo à frente</h3>
+          <h3>{c.chaos.panels[2]}</h3>
           <Summary live={live} />
         </div>
       </div>
@@ -71,6 +73,8 @@ function Dashboard({ live }: { live: boolean }) {
 
 export default function Chaos() {
   const root = useRef<HTMLElement>(null);
+  const { c, lang } = useCopy();
+  const items = frags.map((f, i) => ({ ...f, ...c.chaos.frags[i] }));
   const [assembled, setAssembled] = useState(false);
   const assembledRef = useRef(false);
   const staticRef = useRef<HTMLDivElement>(null);
@@ -152,32 +156,32 @@ export default function Chaos() {
       <div className="chaos__pin">
         <div className="wrap chaos__head">
           <h2 id="caos-h" className="chaos__title chaos__title--a">
-            Hoje: pedidos em todo o lado. <span className="muted">Telefone, WhatsApp, cadernos e folhas de Excel.</span>
+            {c.chaos.a} <span className="muted">{c.chaos.aMuted}</span>
           </h2>
           {pinned && (
             <p className="chaos__title chaos__title--b h2" aria-hidden={!assembled}>
-              Com um sistema: tudo num só sítio. <span className="muted">Feito à medida da forma como já trabalha.</span>
+              {c.chaos.b} <span className="muted">{c.chaos.bMuted}</span>
             </p>
           )}
         </div>
 
         {pinned ? (
           <div className="wrap chaos__stage">
-            {frags.map((f) => <Fragment key={f.text} f={f} />)}
+            {items.map((f, i) => <Fragment key={i} f={f} />)}
             <Dashboard live={assembled} />
           </div>
         ) : (
           // telemóvel, tablet e "reduzir movimento": antes e depois, sem prender o scroll
           <div className="wrap chaos__static">
-            <div className="chaos__before" aria-label="Exemplos de pedidos espalhados">
-              {frags.slice(0, 6).map((f, i) => (
-                <motion.div key={f.text} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
+            <div className="chaos__before" aria-label={c.chaos.beforeLabel}>
+              {items.slice(0, 6).map((f, i) => (
+                <motion.div key={lang + i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
                   <Fragment f={{ ...f, x: 0, y: 0 }} />
                 </motion.div>
               ))}
             </div>
             <p className="chaos__after-title h2">
-              Com um sistema: tudo num só sítio. <span className="muted">Feito à medida da forma como já trabalha.</span>
+              {c.chaos.b} <span className="muted">{c.chaos.bMuted}</span>
             </p>
             <div ref={staticRef}><Dashboard live={staticInView && !reduce} /></div>
           </div>

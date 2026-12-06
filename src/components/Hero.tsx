@@ -2,18 +2,20 @@ import { Fragment } from "react";
 import { motion } from "motion/react";
 import HeroMark from "./HeroMark";
 import Magnetic from "./Magnetic";
+import { useCopy } from "../i18n";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const title = ["Sistemas", "à", "medida", "para", "empresas."];
 
 export default function Hero() {
+  const { c, lang } = useCopy();
+  const title = c.hero.title;
   return (
     <section className="hero" aria-labelledby="hero-h">
       <HeroMark />
       <div className="wrap hero__inner">
         <h1 id="hero-h" className="hero__title">
           {title.map((w, i) => (
-            <Fragment key={i}>
+            <Fragment key={lang + i}>
             <span className="word-mask">
               <motion.span
                 className="word"
@@ -28,19 +30,16 @@ export default function Hero() {
           ))}
         </h1>
         <motion.div className="hero__foot" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5, ease }}>
-          <p className="lead">
-            Sites, marcações online, formulários de pedido e painéis de gestão, desenhados a partir da forma como a sua
-            empresa já trabalha. Da primeira conversa à publicação.
-          </p>
+          <p className="lead">{c.hero.lead}</p>
           <div className="btn-row">
             <Magnetic>
-              <a className="btn btn--primary" href="#orcamento">Pedir orçamento <Arrow /></a>
+              <a className="btn btn--primary" href="#orcamento">{c.hero.cta} <Arrow /></a>
             </Magnetic>
-            <a className="btn btn--ghost" href="#projetos">Ver os 2 projetos</a>
+            <a className="btn btn--ghost" href="#projetos">{c.hero.secondary}</a>
           </div>
         </motion.div>
       </div>
-      <a className="hero__scroll" href="#caos" aria-label="Descer para a secção seguinte">
+      <a className="hero__scroll" href="#caos" aria-label={c.hero.scroll}>
         <span />
       </a>
     </section>

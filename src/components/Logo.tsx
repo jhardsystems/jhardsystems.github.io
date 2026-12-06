@@ -1,3 +1,5 @@
+import { useCopy } from "../i18n";
+
 // A marca JHARD: J e H em traço branco sobre cobalto (a mesma da proposta JH-2026-001).
 export function Mark({ size = 32 }: { size?: number }) {
   return (
@@ -11,8 +13,9 @@ export function Mark({ size = 32 }: { size?: number }) {
 }
 
 export default function Logo() {
+  const { c } = useCopy();
   return (
-    <a className="logo" href="#top" aria-label="JHARD Systems, início">
+    <a className="logo" href="#top" aria-label={c.nav.home}>
       <Mark />
       <span>JHARD Systems</span>
     </a>

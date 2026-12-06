@@ -2,13 +2,16 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { projects } from "../data";
 import Reveal from "./Reveal";
-import { WindowBar } from "./Hero";
+import { Arrow, WindowBar } from "./Hero";
+import { useCopy } from "../i18n";
 
 // Separadores (teclado: setas esquerda/direita) para alternar entre projetos.
 export default function Projects() {
   const [i, setI] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const { c } = useCopy();
   const p = projects[i];
+  const t = c.projects.items[p.id as keyof typeof c.projects.items];
 
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -23,10 +26,10 @@ export default function Projects() {
         <div className="section-head section-head--row">
           <Reveal>
             <h2 id="projetos-h">
-              Projetos recentes. <span className="muted">Dois sistemas desenvolvidos em 2026.</span>
+              {c.projects.h} <span className="muted">{c.projects.muted}</span>
             </h2>
           </Reveal>
-          <div className="tabs" role="tablist" aria-label="Projetos" onKeyDown={onKey}>
+          <div className="tabs" role="tablist" aria-label={c.projects.tabs} onKeyDown={onKey}>
             {projects.map((pr, k) => (
               <button
                 key={pr.id}
@@ -59,15 +62,15 @@ export default function Projects() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="project__text">
-              <h3>{p.name}, {p.title.charAt(0).toLowerCase() + p.title.slice(1)}</h3>
-              <p className="state"><span className="dot dot--amber" aria-hidden="true" />{p.state}</p>
+              <h3>{p.name}, {t.title.charAt(0).toLowerCase() + t.title.slice(1)}</h3>
+              <p className="state"><span className="dot dot--amber" aria-hidden="true" />{t.state}</p>
               <dl className="facts">
-                <div><dt>Problema</dt><dd>{p.problem}</dd></div>
+                <div><dt>{c.projects.problem}</dt><dd>{t.problem}</dd></div>
                 <div>
-                  <dt>Funcionalidades</dt>
+                  <dt>{c.projects.features}</dt>
                   <dd>
                     <ul>
-                      {p.features.map((f, k) => (
+                      {t.features.map((f, k) => (
                         <motion.li key={f} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: Math.min(0.1, k * 0.03) }}>
                           {f}
                         </motion.li>
@@ -76,10 +79,14 @@ export default function Projects() {
                   </dd>
                 </div>
                 <div>
-                  <dt>Tecnologias</dt>
+                  <dt>{c.projects.tech}</dt>
                   <dd className="chips">{p.tech.map((t) => <span key={t} className="chip">{t}</span>)}</dd>
                 </div>
               </dl>
+              <div className="btn-row project__links">
+                <a className="btn btn--primary" href={p.demo} target="_blank" rel="noopener">{c.projects.demo} <Arrow /><span className="sr-only"> ({c.projects.newTab})</span></a>
+                <a className="btn btn--ghost" href={p.code} target="_blank" rel="noopener">{c.projects.code}<span className="sr-only"> ({c.projects.newTab})</span></a>
+              </div>
             </div>
             <div className="project__shots">
               {p.shots.map((s, k) => (
@@ -90,8 +97,8 @@ export default function Projects() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: k * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <WindowBar label={p.url} />
-                  <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
+                  <WindowBar label={t.bar} />
+                  <img src={s.src} width={s.w} height={s.h} alt={t.alts[k]} loading="lazy" />
                 </motion.figure>
               ))}
             </div>

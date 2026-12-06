@@ -115,6 +115,8 @@ export type Project = {
   tech: string[];
   shots: { src: string; alt: string; w: number; h: number }[];
   url: string; // texto mostrado na barra do navegador da captura
+  demo: string; // demonstração online (GitHub Pages)
+  code: string; // repositório público
 };
 
 // Para acrescentar um projeto: copie um objeto, altere os campos e coloque as capturas em public/img/.
@@ -138,6 +140,8 @@ export const projects: Project[] = [
       { src: "img/doublea-servicos.webp", alt: "Lista de serviços da DoubleA com duração e preço provisório", w: 1440, h: 850 },
     ],
     url: "doublea · marcações",
+    demo: "https://jhardsystems.github.io/doublea-barbearia/",
+    code: "https://github.com/jhardsystems/doublea-barbearia",
   },
   {
     id: "oliver",
@@ -158,6 +162,8 @@ export const projects: Project[] = [
       { src: "img/oliver-portefolio.webp", alt: "Portefólio da Oliver Painting com filtros por categoria", w: 1440, h: 900 },
     ],
     url: "oliverpainting · orçamento",
+    demo: "https://jhardsystems.github.io/oliver-painting/",
+    code: "https://github.com/jhardsystems/oliver-painting",
   },
 ];
 
