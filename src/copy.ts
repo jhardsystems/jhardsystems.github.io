@@ -57,6 +57,15 @@ const pt = {
     slotsLabel: "Agenda de três dias em que só as horas livres podem ser escolhidas",
     summaryLabel: "Resumo de um pedido com serviço, localização e notas do cliente",
   },
+  why: {
+    h: "Porquê a JHARD?",
+    items: [
+      { t: "Fala com quem desenvolve", p: "Sem intermediários nem gestores de conta: as perguntas chegam diretamente a quem escreve o código do seu sistema." },
+      { t: "Preço por escrito antes de começar", p: "A proposta diz o que será feito, o que fica incluído e quanto custa. Nada começa sem estar combinado." },
+      { t: "Projetos que pode abrir", p: "Os projetos deste portfólio têm demonstração online e código público. Pode experimentá-los antes de falar connosco." },
+      { t: "Sem fidelização", p: "A manutenção mensal é opcional e cancela-se com aviso prévio. Se sair, recebe os ficheiros do site." },
+    ],
+  },
   services: {
     h: "O que desenvolvemos.",
     muted: "Do site à loja online e ao sistema interno, com um só contacto do início ao fim.",
@@ -224,6 +233,15 @@ const en: Copy = {
     inboxLabel: "Requests from phone, email and WhatsApp in a single list, each with its status",
     slotsLabel: "A three-day calendar where only free slots can be chosen",
     summaryLabel: "Summary of a request with the service, location and customer notes",
+  },
+  why: {
+    h: "Why JHARD?",
+    items: [
+      { t: "Talk to the developer", p: "No middlemen or account managers: your questions go straight to the person writing your system's code." },
+      { t: "Price in writing before we start", p: "The proposal states what will be built, what is included and what it costs. Nothing starts until it is agreed." },
+      { t: "Projects you can open", p: "The projects in this portfolio have a live demo and public code. Try them before you even talk to us." },
+      { t: "No lock-in", p: "Monthly maintenance is optional and can be cancelled with notice. If you leave, you get your site's files." },
+    ],
   },
   services: {
     h: "What we build.",

@@ -1,4 +1,7 @@
+import { useEffect } from "react";
 import { MotionConfig } from "motion/react";
+import { startSmoothScroll } from "./smooth";
+import Why from "./components/Why";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Chaos from "./components/Chaos";
@@ -13,12 +16,14 @@ import Footer from "./components/Footer";
 
 // reducedMotion="user": quem pede menos movimento no sistema vê o site sem animações de deslocação.
 export default function App() {
+  useEffect(() => startSmoothScroll(), []);
   return (
     <MotionConfig reducedMotion="user">
       <Header />
       <main id="top">
         <Hero />
         <Chaos />
+        <Why />
         <Services />
         <Sectors />
         <Projects />

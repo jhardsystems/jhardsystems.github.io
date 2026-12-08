@@ -38,7 +38,7 @@ export default function Sectors() {
           </button>
         </div>
       </div>
-      <div className="sectors__track" ref={track} onScroll={onScroll} tabIndex={0} aria-label={c.sectors.track}>
+      <div className="sectors__track" data-lenis-prevent ref={track} onScroll={onScroll} tabIndex={0} aria-label={c.sectors.track}>
         {sectors.map((s, i) => <SectorCard key={s.id} s={{ ...s, ...c.sectors.items[i] }} i={i} />)}
         <article className="sector sector--more">
           <h3>{c.sectors.moreH}</h3>

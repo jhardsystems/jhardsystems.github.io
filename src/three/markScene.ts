@@ -5,7 +5,12 @@
 // menos peças, sem refração e com resolução menor.
 import {
   ACESFilmicToneMapping,
+  AdditiveBlending,
   BoxGeometry,
+  BufferAttribute,
+  BufferGeometry as Geometry,
+  Points,
+  PointsMaterial,
   CatmullRomCurve3,
   Color,
   CurvePath,
@@ -34,7 +39,7 @@ import {
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-const PAPER = 0xf7f7f4;
+const GROUND = 0x0b0d11; // fundo da página (tema escuro)
 const COBALT = 0x2f5bff;
 
 export type MarkScene = { dispose: () => void; setScroll: (p: number) => void };
@@ -76,24 +81,26 @@ function rng(seed: number) {
 
 type Piece = { home: Vector3; pos: Vector3; vel: Vector3; rot: Vector3; spin: Vector3; scale: Vector3; phase: number };
 
-export function createMarkScene(canvas: HTMLCanvasElement, opts: { onReady?: () => void; lite?: boolean } = {}): MarkScene {
+export function createMarkScene(canvas: HTMLCanvasElement, opts: { onReady?: () => void; lite?: boolean; poster?: boolean } = {}): MarkScene {
   const lite = !!opts.lite;
-  const renderer = new WebGLRenderer({ canvas, antialias: !lite, powerPreference: lite ? "default" : "high-performance" });
+  // poster: guarda o último fotograma para poder ser exportado como imagem estática (?poster)
+  const renderer = new WebGLRenderer({ canvas, antialias: !lite, powerPreference: lite ? "default" : "high-performance", preserveDrawingBuffer: !!opts.poster });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, lite ? 1.25 : 1.75));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.setClearColor(PAPER, 1);
+  renderer.toneMappingExposure = 0.9;
+  renderer.setClearColor(GROUND, 1);
 
   const scene = new Scene();
-  scene.background = new Color(PAPER);
+  scene.background = new Color(GROUND);
   const pmrem = new PMREMGenerator(renderer);
   const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
   scene.environment = envRT.texture;
+  scene.environmentIntensity = 0.6;
 
   const camera = new PerspectiveCamera(32, 1, 0.1, 100);
   camera.position.set(0, 0, 12);
-  const key = new DirectionalLight(0xffffff, 1.4);
+  const key = new DirectionalLight(0xffffff, 1.8);
   key.position.set(4, 6, 6);
   scene.add(key);
 
@@ -102,13 +109,10 @@ export function createMarkScene(canvas: HTMLCanvasElement, opts: { onReady?: () 
   const depth = 0.42;
   const blockGeo = new ExtrudeGeometry(roundedRect(1.84, 1.84, 0.42), { depth, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: lite ? 4 : 8, curveSegments: lite ? 12 : 24 });
   blockGeo.translate(0, 0, -depth / 2);
-  const glass = new MeshPhysicalMaterial(
-    lite
-      ? { color: COBALT, roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.05 }
-      : { color: COBALT, transmission: 0.55, thickness: 1.1, roughness: 0.12, ior: 1.5, attenuationColor: new Color(0x1e3fd1), attenuationDistance: 0.35, clearcoat: 1, clearcoatRoughness: 0.05 },
-  );
+  // cobalto brilhante, sem refração: a transmissão cria um retângulo claro sobre o fundo escuro
+  const glass = new MeshPhysicalMaterial({ color: COBALT, roughness: 0.18, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.55 });
   mark.add(new Mesh(blockGeo, glass));
-  const white = new MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 });
+  const white = new MeshPhysicalMaterial({ color: 0xf1ede4, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 });
   const zFront = depth / 2 + 0.1;
   const radius = 2.2 * S;
   const capGeo = new SphereGeometry(radius, 20, 12);
@@ -125,9 +129,9 @@ export function createMarkScene(canvas: HTMLCanvasElement, opts: { onReady?: () 
 
   // ---------- o campo de peças ----------
   const mats = [
-    new MeshPhysicalMaterial({ color: 0x0e1116, roughness: 0.35, clearcoat: 0.6 }),
-    new MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.45 }),
-    new MeshPhysicalMaterial({ color: 0xdfe6ff, roughness: 0.3, clearcoat: 0.4 }),
+    new MeshPhysicalMaterial({ color: 0x2a2f3a, roughness: 0.3, clearcoat: 0.8 }),
+    new MeshPhysicalMaterial({ color: 0xf1ede4, roughness: 0.45 }),
+    new MeshPhysicalMaterial({ color: 0x4a71ff, roughness: 0.3, clearcoat: 0.4 }),
     new MeshPhysicalMaterial({ color: COBALT, roughness: 0.22, clearcoat: 1 }),
   ];
   const slab = new ExtrudeGeometry(roundedRect(1, 1, 0.2), { depth: 0.12, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 3, curveSegments: 10 });
@@ -161,6 +165,22 @@ export function createMarkScene(canvas: HTMLCanvasElement, opts: { onReady?: () 
     }
   }
 
+  // ---------- partículas: faíscas cobalto que sobem devagar ----------
+  const nSparks = lite ? 220 : 600;
+  const sparkPos = new Float32Array(nSparks * 3);
+  const sparkSpeed = new Float32Array(nSparks);
+  for (let i = 0; i < nSparks; i++) {
+    sparkPos[i * 3] = (rand() - 0.5) * 26;
+    sparkPos[i * 3 + 1] = (rand() - 0.5) * 16;
+    sparkPos[i * 3 + 2] = -2 - rand() * 10;
+    sparkSpeed[i] = 0.08 + rand() * 0.25;
+  }
+  const sparkGeo = new Geometry();
+  sparkGeo.setAttribute("position", new BufferAttribute(sparkPos, 3));
+  const sparkMat = new PointsMaterial({ color: 0x8ea4ff, size: lite ? 0.06 : 0.045, transparent: true, opacity: 0.85, blending: AdditiveBlending, depthWrite: false });
+  const sparks = new Points(sparkGeo, sparkMat);
+  scene.add(sparks);
+
   // ---------- interação ----------
   const pointer = new Vector2(9, 9);
   const target = { x: 0, y: 0 };
@@ -183,7 +203,7 @@ export function createMarkScene(canvas: HTMLCanvasElement, opts: { onReady?: () 
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     // computador: marca à direita; ecrãs estreitos: ao centro
-    if (w / h > 1.1) { markX = 2.7; markY = 0.4; camera.position.z = 12; }
+    if (w / h > 1.1) { markX = 2.9; markY = 1.15; camera.position.z = 12.5; }
     else { markX = 0; markY = 0; camera.position.z = 16; }
   };
   const ro = new ResizeObserver(resize);
@@ -248,6 +268,16 @@ export function createMarkScene(canvas: HTMLCanvasElement, opts: { onReady?: () 
       g.mesh.instanceMatrix.needsUpdate = true;
     }
 
+    const sp = sparkGeo.getAttribute("position") as BufferAttribute;
+    for (let i = 0; i < nSparks; i++) {
+      let y = sp.getY(i) + sparkSpeed[i] * dt;
+      if (y > 8) y = -8;
+      sp.setY(i, y);
+      sp.setX(i, sp.getX(i) + Math.sin(t * 0.3 + i) * 0.002);
+    }
+    sp.needsUpdate = true;
+    sparks.position.y = scroll * 2;
+
     renderer.render(scene, camera);
     if (first) { first = false; opts.onReady?.(); }
     raf = requestAnimationFrame(frame);
@@ -267,7 +297,7 @@ export function createMarkScene(canvas: HTMLCanvasElement, opts: { onReady?: () 
       document.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVis);
       scene.traverse((o) => (o as Mesh).geometry?.dispose());
-      [glass, white, ...mats].forEach((m) => m.dispose());
+      [glass, white, sparkMat, ...mats].forEach((m) => m.dispose());
       groups.forEach((g) => g.mesh.dispose());
       envRT.dispose();
       pmrem.dispose();

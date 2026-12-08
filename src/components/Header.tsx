@@ -1,6 +1,18 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Logo from "./Logo";
+import gsap from "gsap";
+import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
+
+gsap.registerPlugin(ScrambleTextPlugin);
+// ao passar o rato, a palavra do menu baralha-se e volta a formar-se (só decoração: o nome real está no aria-label)
+const scramble = (e: { currentTarget: HTMLElement }) => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const el = e.currentTarget.querySelector<HTMLElement>(".scramble");
+  if (!el) return;
+  gsap.to(el, { duration: 0.6, scrambleText: { text: el.dataset.text || "", chars: "JHARD01", speed: 0.6 }, overwrite: true });
+};
+import { resumeScroll, stopScroll } from "../smooth";
 import { LangToggle, useCopy } from "../i18n";
 
 const ids = ["caos", "servicos", "setores", "projetos", "processo"] as const;
@@ -31,7 +43,8 @@ export default function Header() {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+    stopScroll();
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; resumeScroll(); };
   }, [open]);
 
   return (
@@ -41,8 +54,8 @@ export default function Header() {
         <Logo />
         <nav className="header__nav" aria-label={c.nav.main}>
           {links.map((l) => (
-            <a key={l.id} href={`#${l.id}`} className="header__link" aria-current={active === l.id ? "true" : undefined}>
-              {l.label}
+            <a key={l.id} href={`#${l.id}`} className="header__link" aria-label={l.label} aria-current={active === l.id ? "true" : undefined} onMouseEnter={scramble}>
+              <span key={l.label} className="scramble" data-text={l.label} aria-hidden="true">{l.label}</span>
               {active === l.id && <motion.span layoutId="nav-bar" className="header__bar-line" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
             </a>
           ))}

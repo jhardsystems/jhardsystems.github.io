@@ -40,7 +40,7 @@ export default function HeroMark() {
     idle(() => {
       import("../three/markScene").then(({ createMarkScene }) => {
         if (!alive) return;
-        sceneRef.current = createMarkScene(canvas, { lite: mode === "lite", onReady: () => alive && setReady(true) });
+        sceneRef.current = createMarkScene(canvas, { lite: mode === "lite", poster: new URLSearchParams(location.search).has("poster"), onReady: () => alive && setReady(true) });
       });
     });
     return () => {
