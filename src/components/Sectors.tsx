@@ -4,6 +4,7 @@ import { sectors, type Sector } from "../data";
 import Reveal from "./Reveal";
 import { SplitText } from "./Anim";
 import { useCopy } from "../i18n";
+import { waLink } from "../data";
 import { ClipReveal } from "./Anim";
 
 // Setores: faixa horizontal com scroll e snap; cada imagem flutua e inclina-se para o rato.
@@ -45,7 +46,7 @@ export default function Sectors() {
         <article className="sector sector--more">
           <h3>{c.sectors.moreH}</h3>
           <p>{c.sectors.moreText}</p>
-          <a className="btn btn--primary" href="#orcamento">{c.nav.cta}</a>
+          <a className="btn btn--primary" href={waLink(c.contact.waHello)} target="_blank" rel="noopener">{c.nav.cta}</a>
         </article>
       </div>
     </section>
