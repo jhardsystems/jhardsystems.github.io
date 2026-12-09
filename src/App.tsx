@@ -5,7 +5,7 @@ import Why from "./components/Why";
 import BgFlow from "./components/BgFlow";
 import AI from "./components/AI";
 import { Preloader } from "./components/Extras";
-import { Cursor, ScrollProgress } from "./components/Cursor";
+import { ScrollProgress } from "./components/Cursor";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Chaos from "./components/Chaos";
@@ -26,7 +26,6 @@ export default function App() {
       <Preloader />
       <BgFlow />
       <ScrollProgress />
-      <Cursor />
       <Header />
       <main id="top">
         <Hero />
