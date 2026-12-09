@@ -4,6 +4,7 @@ import { contact, waLink } from "../data";
 import Reveal from "./Reveal";
 import { Arrow } from "./Hero";
 import { useCopy } from "../i18n";
+import { SplitText } from "./Anim";
 import type { Copy } from "../copy";
 
 type Fields = { nome: string; email: string; empresa: string; pedido: string };
@@ -102,7 +103,7 @@ export default function Contact() {
         <div>
           <Reveal>
             <h2 id="orcamento-h">
-              {t.h} <span className="muted">{t.muted}</span>
+              <SplitText text={t.h} /> <span className="muted">{t.muted}</span>
             </h2>
           </Reveal>
           <p className="body">{t.body}</p>

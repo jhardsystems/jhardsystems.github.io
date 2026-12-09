@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { useCopy } from "../i18n";
+import { SplitText, ClipReveal } from "./Anim";
 import Reveal from "./Reveal";
 
 // A linha à esquerda dos passos enche-se à medida que a secção é lida.
@@ -16,7 +17,7 @@ export default function Process() {
         <div>
           <Reveal>
             <h2 id="processo-h">
-              {c.process.h} <span className="muted">{c.process.muted}</span>
+              <SplitText text={c.process.h} /> <span className="muted">{c.process.muted}</span>
             </h2>
           </Reveal>
           <div className="steps" ref={ref}>
@@ -35,11 +36,13 @@ export default function Process() {
           </div>
         </div>
         <div className="stage stage--phone">
+          <ClipReveal className="clip-reveal--phone">
           <figure className="phone phone--static">
             <div className="phone__screen">
               <img src="img/oliver-telemovel-orcamento.webp" width={780} height={1688} alt={c.process.phoneAlt} loading="lazy" />
             </div>
           </figure>
+          </ClipReveal>
         </div>
       </div>
     </section>

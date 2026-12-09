@@ -2,7 +2,9 @@ import { useRef, useState, type PointerEvent } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { sectors, type Sector } from "../data";
 import Reveal from "./Reveal";
+import { SplitText } from "./Anim";
 import { useCopy } from "../i18n";
+import { ClipReveal } from "./Anim";
 
 // Setores: faixa horizontal com scroll e snap; cada imagem flutua e inclina-se para o rato.
 export default function Sectors() {
@@ -26,7 +28,7 @@ export default function Sectors() {
       <div className="wrap section-head--row">
         <Reveal>
           <h2 id="setores-h">
-            {c.sectors.h} <span className="muted">{c.sectors.muted}</span>
+            <SplitText text={c.sectors.h} /> <span className="muted">{c.sectors.muted}</span>
           </h2>
         </Reveal>
         <div className="sectors__nav">
@@ -64,6 +66,7 @@ function SectorCard({ s, i }: { s: Sector; i: number }) {
   };
   return (
     <article className="sector">
+      <ClipReveal delay={Math.min(i, 3) * 0.08}>
       <div className="sector__media" onPointerMove={move} onPointerLeave={() => { mx.set(0); my.set(0); }}>
         <motion.img
           src={s.img}
@@ -75,6 +78,7 @@ function SectorCard({ s, i }: { s: Sector; i: number }) {
           style={{ rotateX: rx, rotateY: ry, animationDelay: `${-i * 1.3}s` }}
         />
       </div>
+      </ClipReveal>
       <h3>{s.name}</h3>
       <p>{s.text}</p>
       <ul className="sector__items">

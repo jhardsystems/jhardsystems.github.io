@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { MotionConfig } from "motion/react";
 import { startSmoothScroll } from "./smooth";
 import Why from "./components/Why";
+import { Cursor, ScrollProgress } from "./components/Cursor";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Chaos from "./components/Chaos";
@@ -19,6 +20,8 @@ export default function App() {
   useEffect(() => startSmoothScroll(), []);
   return (
     <MotionConfig reducedMotion="user">
+      <ScrollProgress />
+      <Cursor />
       <Header />
       <main id="top">
         <Hero />

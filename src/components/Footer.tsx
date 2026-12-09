@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import Logo from "./Logo";
 import Magnetic from "./Magnetic";
 import { Arrow } from "./Hero";
+import { SplitText } from "./Anim";
 import { useCopy } from "../i18n";
 
 export default function Footer() {
@@ -10,7 +11,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="wrap">
         <div className="footer__cta">
-          <h2>{c.footer.h}</h2>
+          <h2><SplitText text={c.footer.h} by="word" /></h2>
           <p>{c.footer.p}</p>
           <Magnetic strength={0.3}>
             <motion.a className="btn btn--primary btn--xl" href="#orcamento" whileTap={{ scale: 0.98 }}>
@@ -32,7 +33,7 @@ export default function Footer() {
             <a href="#orcamento">{c.footer.quote}</a>
           </nav>
         </div>
-        <p className="footer__word" aria-hidden="true">JHARD Systems</p>
+        <p className="footer__word" aria-hidden="true"><SplitText text="JHARD Systems" /></p>
         <div className="footer__legal">
           <span>© {new Date().getFullYear()} JHARD Systems</span>
           <a href="privacidade.html">{c.footer.privacy}</a>

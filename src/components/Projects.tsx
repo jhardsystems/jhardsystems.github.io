@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { projects } from "../data";
 import Reveal from "./Reveal";
 import { Arrow, WindowBar } from "./Hero";
+import { SplitText } from "./Anim";
 import { useCopy } from "../i18n";
 
 // Separadores (teclado: setas esquerda/direita) para alternar entre projetos.
@@ -26,7 +27,7 @@ export default function Projects() {
         <div className="section-head section-head--row">
           <Reveal>
             <h2 id="projetos-h">
-              {c.projects.h} <span className="muted">{c.projects.muted}</span>
+              <SplitText text={c.projects.h} /> <span className="muted">{c.projects.muted}</span>
             </h2>
           </Reveal>
           <div className="tabs" role="tablist" aria-label={c.projects.tabs} onKeyDown={onKey}>
@@ -93,8 +94,8 @@ export default function Projects() {
                 <motion.figure
                   key={s.src}
                   className={`window window--shot window--shot-${k}`}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 24, clipPath: "inset(30% 0% 0% 0% round 14px)" }}
+                  animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 14px)" }}
                   transition={{ duration: 0.4, delay: k * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <WindowBar label={t.bar} />

@@ -3,6 +3,7 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Inbox, Slots, Summary } from "./Examples";
+import { SplitText } from "./Anim";
 import { useCopy } from "../i18n";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -156,7 +157,7 @@ export default function Chaos() {
       <div className="chaos__pin">
         <div className="wrap chaos__head">
           <h2 id="caos-h" className="chaos__title chaos__title--a">
-            {c.chaos.a} <span className="muted">{c.chaos.aMuted}</span>
+            <SplitText text={c.chaos.a} /> <span className="muted">{c.chaos.aMuted}</span>
           </h2>
           {pinned && (
             <p className="chaos__title chaos__title--b h2" aria-hidden={!assembled}>

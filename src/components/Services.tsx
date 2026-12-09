@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { services } from "../data";
 import Reveal from "./Reveal";
 import { WindowBar } from "./Hero";
+import { SplitText, ClipReveal } from "./Anim";
 import { useCopy } from "../i18n";
 
 // Lista de serviços: passar o rato, focar com o teclado ou tocar num serviço troca a captura à direita.
@@ -17,7 +18,7 @@ export default function Services() {
         <div>
           <Reveal>
             <h2 id="servicos-h">
-              {c.services.h} <span className="muted">{c.services.muted}</span>
+              <SplitText text={c.services.h} /> <span className="muted">{c.services.muted}</span>
             </h2>
           </Reveal>
           <ul className="svc" role="list">
@@ -42,6 +43,7 @@ export default function Services() {
           </ul>
         </div>
         <div className="stage">
+          <ClipReveal>
           <figure className="window window--stage">
             <WindowBar label={t[i].name.toLowerCase()} />
             <div className="window__view">
@@ -59,6 +61,7 @@ export default function Services() {
               </AnimatePresence>
             </div>
           </figure>
+          </ClipReveal>
         </div>
       </div>
     </section>

@@ -462,3 +462,19 @@ h2 .muted, .h2 .muted {
   .why__sticky { position: static; }
   .why__list { gap: 56px; padding: 0; }
 }
+
+
+/* ---------- animações: títulos, máscaras, cursor, progresso ---------- */
+.splt { display: inline; }
+.splt__word { display: inline-block; white-space: nowrap; }
+.splt__mask { display: inline-block; overflow: hidden; padding: .16em 0 .04em; margin: -.16em 0 -.04em; vertical-align: top; }
+.splt__char { display: inline-block; transform-origin: 0 100%; will-change: transform; }
+.clip-reveal { will-change: clip-path; }
+.clip-reveal--phone { display: grid; place-items: center; }
+.cursor { position: fixed; z-index: 60; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--accent-text); pointer-events: none; mix-blend-mode: difference; background: transparent; transition: background-color .25s, border-color .25s; }
+.cursor.is-hover { background: color-mix(in oklab, var(--accent-text) 25%, transparent); border-color: transparent; }
+.progress { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform-origin: 0 50%; }
+.stack__track--rev { animation-direction: reverse; margin-top: 10px; }
+.stack__track--rev .stack__item { color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--ink) 55%, transparent); }
+.stack__item { font-family: var(--display); text-transform: uppercase; letter-spacing: .01em; font-size: clamp(32px, 4.4vw, 64px); }
+@media (prefers-reduced-motion: reduce) { .stack__track--rev { animation: none; } }
