@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { SplitText } from "./Anim";
+import { Stats } from "./Extras";
 import { useCopy } from "../i18n";
 
 // "Porquê a JHARD?": título gigante fixo à esquerda enquanto os argumentos passam à direita.
@@ -10,6 +11,7 @@ export default function Why() {
       <div className="wrap why__grid">
         <div className="why__sticky">
           <h2 id="porque-h" className="why__h"><SplitText text={c.why.h} /></h2>
+          <Stats />
         </div>
         <ol className="why__list">
           {c.why.items.map((it) => (

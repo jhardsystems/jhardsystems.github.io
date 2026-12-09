@@ -3,6 +3,8 @@ import { MotionConfig } from "motion/react";
 import { startSmoothScroll } from "./smooth";
 import Why from "./components/Why";
 import BgFlow from "./components/BgFlow";
+import AI from "./components/AI";
+import { Preloader } from "./components/Extras";
 import { Cursor, ScrollProgress } from "./components/Cursor";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
@@ -21,6 +23,7 @@ export default function App() {
   useEffect(() => startSmoothScroll(), []);
   return (
     <MotionConfig reducedMotion="user">
+      <Preloader />
       <BgFlow />
       <ScrollProgress />
       <Cursor />
@@ -30,6 +33,7 @@ export default function App() {
         <Chaos />
         <Why />
         <Services />
+        <AI />
         <Sectors />
         <Projects />
         <Stack />

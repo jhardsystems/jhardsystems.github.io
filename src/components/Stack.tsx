@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
 import { useCopy } from "../i18n";
+import { TechGrid } from "./Extras";
 
 // Duas faixas contínuas (em sentidos opostos) com as tecnologias com que a JHARD Systems trabalha.
 // Inclinam-se com a velocidade do scroll. Pausam com o rato por cima ou com o botão (teclado e toque).
@@ -27,6 +28,7 @@ export default function Stack() {
           ))}
         </div>
       </motion.div>
+      <div className="wrap"><TechGrid /></div>
       <button type="button" className="stack__pause" aria-pressed={paused} onClick={() => setPaused(!paused)}>
         {paused ? c.stack.resume : c.stack.pause}
       </button>

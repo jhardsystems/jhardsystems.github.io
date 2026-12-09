@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import { motion } from "motion/react";
 import HeroMark from "./HeroMark";
 import Magnetic from "./Magnetic";
+import { Typewriter } from "./Extras";
 import { useCopy } from "../i18n";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -16,7 +17,7 @@ export default function Hero() {
         <h1 id="hero-h" className="hero__title">
           {title.map((w, i) => (
             <Fragment key={lang + i}>
-            <span className="word-mask">
+            <span className={`word-mask${i < c.hero.accent ? " word-mask--accent" : ""}`} style={{ ["--i" as string]: i }}>
               <motion.span
                 className="word"
                 initial={{ y: "105%" }}
@@ -29,6 +30,7 @@ export default function Hero() {
             </Fragment>
           ))}
         </h1>
+        <Typewriter />
         <motion.div className="hero__foot" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5, ease }}>
           <p className="lead">{c.hero.lead}</p>
           <div className="btn-row">

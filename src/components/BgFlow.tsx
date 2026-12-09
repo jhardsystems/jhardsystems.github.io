@@ -29,6 +29,27 @@ void main(){
   col = mix(col, ice, smoothstep(0.82, 1.05, f + length(w)*0.15) * 0.35);
   float vig = smoothstep(1.25, 0.25, length(uv - 0.5) * 1.6);
   col = mix(ink, col, 0.95 * vig + 0.2);
+  // estrelas: uma por célula, com cintilação
+  vec2 sp = gl_FragCoord.xy / r.y * 90.0 + vec2(0.0, s * 40.0);
+  vec2 cell = floor(sp); vec2 fr = fract(sp) - 0.5;
+  float rnd = h(cell);
+  float star = step(0.965, rnd) * smoothstep(0.09, 0.0, length(fr - (vec2(h(cell+1.3), h(cell+7.1)) - 0.5) * 0.6));
+  star *= 0.55 + 0.45 * sin(t * (1.5 + rnd * 3.0) + rnd * 40.0);
+  col += vec3(0.75, 0.82, 1.0) * star;
+  // estrelas cadentes: riscos diagonais que atravessam o ecrã de vez em quando
+  for (int k = 0; k < 3; k++) {
+    float fk = float(k);
+    float per = 7.0 + fk * 3.0;
+    float ph = fract((t + fk * 2.7) / per);
+    vec2 head = vec2(1.25 - ph * 2.2 + fk * 0.35, 0.95 - ph * 1.3 + fk * 0.12);
+    vec2 d = normalize(vec2(-1.0, -0.6));
+    vec2 rel = uv * vec2(r.x / r.y, 1.0) - head * vec2(r.x / r.y, 1.0);
+    float along = dot(rel, -d);
+    float across = abs(dot(rel, vec2(-d.y, d.x)));
+    float tail = smoothstep(0.35, 0.0, along) * step(0.0, along);
+    float m = tail * smoothstep(0.004, 0.0, across) * smoothstep(0.0, 0.08, ph) * smoothstep(0.55, 0.3, ph);
+    col += vec3(0.7, 0.8, 1.0) * m * 1.2;
+  }
   col += (h(gl_FragCoord.xy + t) - 0.5) * 0.035;
   gl_FragColor = vec4(col, 1.0);
 }`;

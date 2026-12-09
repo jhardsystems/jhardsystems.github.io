@@ -14,49 +14,16 @@ export const waLink = (text: string) =>
 
 export type Service = { name: string; text: string; img: string; alt: string };
 
+// A ordem tem de ser a mesma da lista de serviços em copy.ts (os textos vêm de lá).
 export const services: Service[] = [
-  {
-    name: "Sites de empresa",
-    text: "Serviços, portefólio e contactos, rápidos no telemóvel e prontos para o Google.",
-    img: "img/oliver-portefolio.webp",
-    alt: "Página de portefólio do site da Oliver Painting, com filtros por tipo de obra",
-  },
-  {
-    name: "Marcações online",
-    text: "O cliente escolhe o serviço e uma hora livre; a equipa gere a agenda num painel.",
-    img: "img/doublea-marcacao.webp",
-    alt: "Os quatro passos da marcação online da barbearia DoubleA",
-  },
-  {
-    name: "Pedidos de orçamento",
-    text: "Um formulário recolhe sempre os mesmos dados e entrega-os prontos a responder, por exemplo no WhatsApp.",
-    img: "img/oliver-orcamento.webp",
-    alt: "Formulário de orçamento da Oliver Painting ao lado da pré-visualização da mensagem de WhatsApp",
-  },
-  {
-    name: "Painéis de gestão",
-    text: "Registos e estados no lugar de folhas de cálculo e cadernos.",
-    img: "img/doublea-servicos.webp",
-    alt: "Lista de serviços da DoubleA com duração e preço de cada um",
-  },
-  {
-    name: "Lojas Shopify e e-commerce",
-    text: "Lojas online com tema à medida, páginas de produto, pagamentos e envios; também lojas de dropshipping.",
-    img: "img/setor-loja.webp",
-    alt: "Saco de compras e caixa de envio em vidro azul e cerâmica",
-  },
-  {
-    name: "Automações e integrações",
-    text: "Ligar o site ao WhatsApp, ao email, a pagamentos ou a folhas de cálculo, para os dados não serem copiados à mão.",
-    img: "img/oliver-orcamento.webp",
-    alt: "Formulário de orçamento que prepara a mensagem de WhatsApp",
-  },
-  {
-    name: "Alojamento e manutenção",
-    text: "Domínio, SSL, cópias de segurança e alterações depois da entrega.",
-    img: "img/oliver-inicio.webp",
-    alt: "Página inicial do site da Oliver Painting no computador",
-  },
+  { name: "Sites de empresa", text: "", img: "img/oliver-portefolio.webp", alt: "Sites de empresa" },
+  { name: "Lojas Shopify e e-commerce", text: "", img: "img/setor-loja.webp", alt: "Lojas Shopify e e-commerce" },
+  { name: "Marcações online", text: "", img: "img/doublea-marcacao.webp", alt: "Marcações online" },
+  { name: "Pedidos de orçamento", text: "", img: "img/oliver-orcamento.webp", alt: "Pedidos de orçamento" },
+  { name: "Painéis de gestão", text: "", img: "img/doublea-servicos.webp", alt: "Painéis de gestão" },
+  { name: "Agentes de IA e chatbots", text: "", img: "img/ia-agente.webp", alt: "Agentes de IA e chatbots" },
+  { name: "Automações e integrações", text: "", img: "img/ia-automacoes.webp", alt: "Automações e integrações" },
+  { name: "Alojamento e manutenção", text: "", img: "img/oliver-inicio.webp", alt: "Alojamento e manutenção" },
 ];
 
 // Setores para os quais a JHARD Systems desenvolve (ofertas, não clientes).

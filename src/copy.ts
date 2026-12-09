@@ -15,13 +15,15 @@ const pt = {
     close: "Fechar menu",
     menu: "Menu",
     cta: "Pedir orçamento",
-    links: { caos: "Como funciona", servicos: "Serviços", setores: "Setores", projetos: "Projetos", processo: "Processo" },
+    links: { caos: "Como funciona", servicos: "Serviços", ia: "IA", setores: "Setores", projetos: "Projetos", processo: "Processo" },
     langLabel: "Mudar para inglês",
     langShort: "EN",
   },
   hero: {
     title: ["Sistemas", "à", "medida", "para", "empresas."],
-    lead: "Sites, lojas Shopify, marcações online e painéis de gestão, desenhados a partir da forma como a sua empresa já trabalha. Fala diretamente com quem desenvolve e recebe o preço por escrito antes de começar.",
+    accent: 3, // primeiras palavras em degradê azul com brilho
+    typing: ["Agentes de IA no WhatsApp", "Chatbots", "Lojas Shopify", "Marcações online", "Automações", "Sites de empresa"],
+    lead: "Sites, lojas Shopify, marcações online, agentes de IA no WhatsApp e painéis de gestão, desenhados a partir da forma como a sua empresa já trabalha. Fala diretamente com quem desenvolve e recebe o preço por escrito antes de começar.",
     cta: "Pedir orçamento",
     secondary: "Ver projetos a funcionar",
     scroll: "Descer para a secção seguinte",
@@ -57,6 +59,12 @@ const pt = {
     slotsLabel: "Agenda de três dias em que só as horas livres podem ser escolhidas",
     summaryLabel: "Resumo de um pedido com serviço, localização e notas do cliente",
   },
+  stats: [
+    { n: 2, label: "Projetos com demonstração online" },
+    { n: 5, label: "Setores com soluções prontas a adaptar" },
+    { n: 16, label: "Tecnologias com que trabalhamos" },
+  ],
+  loading: "A carregar",
   why: {
     h: "Porquê a JHARD?",
     items: [
@@ -75,9 +83,20 @@ const pt = {
       { name: "Marcações online", text: "O cliente marca sozinho, a qualquer hora, só nas horas livres. A equipa vê e gere a agenda num painel." },
       { name: "Pedidos de orçamento", text: "Formulários que recolhem sempre os mesmos dados e os entregam prontos a responder, por WhatsApp ou email." },
       { name: "Painéis de gestão", text: "Clientes, pedidos e estados num só sistema, no lugar de folhas de cálculo partilhadas e cadernos." },
+      { name: "Agentes de IA e chatbots", text: "Respostas automáticas no WhatsApp e no site, com a informação da sua empresa, e passagem para a equipa quando é preciso." },
       { name: "Automações e integrações", text: "O site ligado ao WhatsApp, ao email, a pagamentos e a folhas de cálculo, para os dados deixarem de ser copiados à mão." },
       { name: "Alojamento e manutenção", text: "Domínio, SSL, cópias de segurança e alterações depois da entrega, com contacto direto quando algo precisa de mudar." },
     ],
+  },
+  ai: {
+    h: "Automação e inteligência artificial.",
+    muted: "Assistentes que respondem por si e tarefas repetidas que acontecem sozinhas.",
+    items: [
+      { t: "Agentes de IA no WhatsApp", p: "Respondem a perguntas frequentes, recolhem pedidos e marcam horas a qualquer hora. Quando a conversa precisa de uma pessoa, passam-na à sua equipa.", tags: ["Respostas 24 h", "Marcações", "Passagem para humano"] },
+      { t: "Chatbots no site", p: "Um assistente no seu site que responde com a informação da sua empresa (serviços, preços, horários) e encaminha pedidos de orçamento.", tags: ["Treinado com os seus dados", "Pedidos de orçamento", "PT e EN"] },
+      { t: "Automações", p: "Formulários, WhatsApp, email, folhas de cálculo e sistemas ligados entre si, para lembretes, avisos e registos acontecerem sem ninguém copiar dados.", tags: ["Lembretes", "Avisos automáticos", "Integrações"] },
+    ],
+    alts: ["Balões de conversa e um assistente de IA em 3D", "Janela de chat de um site em 3D", "Fluxo de automação com nós ligados em 3D"],
   },
   sectors: {
     h: "Sistemas para o seu setor.",
@@ -192,13 +211,15 @@ const en: Copy = {
     close: "Close menu",
     menu: "Menu",
     cta: "Get a quote",
-    links: { caos: "How it works", servicos: "Services", setores: "Industries", projetos: "Work", processo: "Process" },
+    links: { caos: "How it works", servicos: "Services", ia: "AI", setores: "Industries", projetos: "Work", processo: "Process" },
     langLabel: "Mudar para português",
     langShort: "PT",
   },
   hero: {
     title: ["Custom", "systems", "for", "businesses."],
-    lead: "Websites, Shopify stores, online booking and management dashboards, designed around the way your business already works. You talk directly to the developer and get the price in writing before anything starts.",
+    accent: 2,
+    typing: ["AI agents on WhatsApp", "Chatbots", "Shopify stores", "Online booking", "Automations", "Business websites"],
+    lead: "Websites, Shopify stores, online booking, AI agents on WhatsApp and management dashboards, designed around the way your business already works. You talk directly to the developer and get the price in writing before anything starts.",
     cta: "Get a quote",
     secondary: "See live projects",
     scroll: "Scroll to the next section",
@@ -234,6 +255,12 @@ const en: Copy = {
     slotsLabel: "A three-day calendar where only free slots can be chosen",
     summaryLabel: "Summary of a request with the service, location and customer notes",
   },
+  stats: [
+    { n: 2, label: "Projects with a live demo" },
+    { n: 5, label: "Industries with ready-to-adapt solutions" },
+    { n: 16, label: "Technologies we work with" },
+  ],
+  loading: "Loading",
   why: {
     h: "Why JHARD?",
     items: [
@@ -252,9 +279,20 @@ const en: Copy = {
       { name: "Online booking", text: "Customers book on their own, at any time, only in free slots. Your team sees and manages the calendar in a dashboard." },
       { name: "Quote requests", text: "Forms that always collect the same details and deliver them ready to answer, by WhatsApp or email." },
       { name: "Management dashboards", text: "Customers, requests and statuses in one system, instead of shared spreadsheets and notebooks." },
+      { name: "AI agents and chatbots", text: "Automatic replies on WhatsApp and on your site, using your business's information, with a hand-off to your team when needed." },
       { name: "Automations and integrations", text: "Your site connected to WhatsApp, email, payments and spreadsheets, so data stops being copied by hand." },
       { name: "Hosting and maintenance", text: "Domain, SSL, backups and changes after launch, with a direct contact whenever something needs to change." },
     ],
+  },
+  ai: {
+    h: "Automation and artificial intelligence.",
+    muted: "Assistants that reply for you and repetitive tasks that run on their own.",
+    items: [
+      { t: "AI agents on WhatsApp", p: "They answer common questions, collect requests and book appointments at any hour. When a conversation needs a person, they hand it to your team.", tags: ["24 h replies", "Bookings", "Human hand-off"] },
+      { t: "Website chatbots", p: "An assistant on your site that answers with your business's information (services, prices, hours) and routes quote requests.", tags: ["Trained on your data", "Quote requests", "PT and EN"] },
+      { t: "Automations", p: "Forms, WhatsApp, email, spreadsheets and systems connected, so reminders, notifications and records happen without anyone copying data.", tags: ["Reminders", "Automatic notifications", "Integrations"] },
+    ],
+    alts: ["Chat bubbles and an AI assistant in 3D", "A website chat window in 3D", "An automation flow with connected nodes in 3D"],
   },
   sectors: {
     h: "Systems for your industry.",

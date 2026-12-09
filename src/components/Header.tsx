@@ -15,7 +15,7 @@ const scramble = (e: { currentTarget: HTMLElement }) => {
 import { resumeScroll, stopScroll } from "../smooth";
 import { LangToggle, useCopy } from "../i18n";
 
-const ids = ["caos", "servicos", "setores", "projetos", "processo"] as const;
+const ids = ["servicos", "ia", "setores", "projetos", "processo"] as const;
 
 export default function Header() {
   const { c } = useCopy();
