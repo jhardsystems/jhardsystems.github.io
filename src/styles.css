@@ -478,3 +478,17 @@ h2 .muted, .h2 .muted {
 .stack__track--rev .stack__item { color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--ink) 55%, transparent); }
 .stack__item { font-family: var(--display); text-transform: uppercase; letter-spacing: .01em; font-size: clamp(32px, 4.4vw, 64px); }
 @media (prefers-reduced-motion: reduce) { .stack__track--rev { animation: none; } }
+
+
+/* ---------- fundo animado (tipo vídeo) atrás de toda a página ---------- */
+body { background: var(--bg); }
+.bgflow { position: fixed; inset: 0; z-index: -10; width: 100vw; height: 100vh; opacity: 0; transition: opacity 1.4s var(--ease); pointer-events: none; }
+.bgflow.is-ready { opacity: 1; }
+#root { position: relative; isolation: isolate; }
+.chaos, .section--alt { background: color-mix(in oklab, var(--bg) 62%, transparent); }
+.footer { background: color-mix(in oklab, var(--dark) 78%, transparent); }
+.header { background: color-mix(in oklab, var(--bg) 72%, transparent); backdrop-filter: blur(14px) saturate(1.3); }
+.hero::after { background: linear-gradient(90deg, color-mix(in oklab, var(--bg) 70%, transparent) 0%, color-mix(in oklab, var(--bg) 35%, transparent) 34%, transparent 62%), linear-gradient(0deg, color-mix(in oklab, var(--bg) 85%, transparent) 0%, transparent 30%); }
+.card, .sector, .form, .faq__item, .window, .dash, .preview { backdrop-filter: none; }
+.svc__item, .faq__item, .steps__item, .why__item p { text-shadow: 0 1px 12px color-mix(in oklab, var(--bg) 60%, transparent); }
+@media (max-width: 1023px) { .header { backdrop-filter: none; background: var(--bg); } }

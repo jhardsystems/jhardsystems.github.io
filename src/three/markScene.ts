@@ -12,7 +12,6 @@ import {
   Points,
   PointsMaterial,
   CatmullRomCurve3,
-  Color,
   CurvePath,
   DirectionalLight,
   ExtrudeGeometry,
@@ -84,15 +83,15 @@ type Piece = { home: Vector3; pos: Vector3; vel: Vector3; rot: Vector3; spin: Ve
 export function createMarkScene(canvas: HTMLCanvasElement, opts: { onReady?: () => void; lite?: boolean; poster?: boolean } = {}): MarkScene {
   const lite = !!opts.lite;
   // poster: guarda o último fotograma para poder ser exportado como imagem estática (?poster)
-  const renderer = new WebGLRenderer({ canvas, antialias: !lite, powerPreference: lite ? "default" : "high-performance", preserveDrawingBuffer: !!opts.poster });
+  const renderer = new WebGLRenderer({ canvas, antialias: !lite, powerPreference: lite ? "default" : "high-performance", preserveDrawingBuffer: !!opts.poster, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, lite ? 1.25 : 1.75));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.9;
-  renderer.setClearColor(GROUND, 1);
+  renderer.setClearColor(GROUND, 0); // transparente: o fundo animado da página aparece por trás
 
   const scene = new Scene();
-  scene.background = new Color(GROUND);
+  scene.background = null;
   const pmrem = new PMREMGenerator(renderer);
   const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
   scene.environment = envRT.texture;
