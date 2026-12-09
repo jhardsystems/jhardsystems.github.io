@@ -163,7 +163,7 @@ const pt = {
   contact: {
     h: "Pedir orçamento.",
     muted: "Conte o que precisa; a proposta chega por escrito.",
-    body: "Carregue no botão e a conversa abre no WhatsApp, já com a mensagem pronta. Fala diretamente com quem vai desenvolver o projeto.",
+    body: "Preencha o formulário e carregue em Pedir orçamento: a mensagem abre no WhatsApp, pronta a enviar. Fala diretamente com quem vai desenvolver o projeto.",
     waHello: "Olá, gostaria de pedir um orçamento à JHARD Systems.",
     faqs: [
       { q: "Quanto custa um sistema?", a: "Depende do que tem de fazer. O preço fica escrito na proposta, antes de qualquer trabalho começar." },
@@ -359,7 +359,7 @@ const en: Copy = {
   contact: {
     h: "Get a quote.",
     muted: "Tell us what you need; the proposal comes in writing.",
-    body: "Tap the button and the chat opens on WhatsApp with the message ready. You talk directly to the person who will build your project.",
+    body: "Fill in the form and tap Get a quote: the message opens on WhatsApp, ready to send. You talk directly to the person who will build your project.",
     waHello: "Hi, I'd like to request a quote from JHARD Systems.",
     faqs: [
       { q: "How much does a system cost?", a: "It depends on what it needs to do. The price is written in the proposal, before any work begins." },

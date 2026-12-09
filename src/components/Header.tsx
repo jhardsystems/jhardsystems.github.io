@@ -13,7 +13,6 @@ const scramble = (e: { currentTarget: HTMLElement }) => {
   gsap.to(el, { duration: 0.6, scrambleText: { text: el.dataset.text || "", chars: "JHARD01", speed: 0.6 }, overwrite: true });
 };
 import { resumeScroll, stopScroll } from "../smooth";
-import { waLink } from "../data";
 import { LangToggle, useCopy } from "../i18n";
 
 const ids = ["servicos", "ia", "setores", "projetos", "processo"] as const;
@@ -62,7 +61,7 @@ export default function Header() {
           ))}
         </nav>
         <LangToggle className="header__lang" />
-        <a className="btn btn--primary header__cta" href={waLink(c.contact.waHello)} target="_blank" rel="noopener">{c.nav.cta}</a>
+        <a className="btn btn--primary header__cta" href="#orcamento">{c.nav.cta}</a>
         <button className="header__toggle" type="button" aria-expanded={open} aria-controls="menu-movel" aria-label={open ? c.nav.close : c.nav.open} onClick={() => setOpen(!open)}>
           <span className={`burger${open ? " is-open" : ""}`} aria-hidden="true"><i /><i /></span>
         </button>
@@ -84,7 +83,7 @@ export default function Header() {
                 {l.label}
               </motion.a>
             ))}
-            <a className="btn btn--primary btn--block" href={waLink(c.contact.waHello)} target="_blank" rel="noopener">{c.nav.cta}</a>
+            <a className="btn btn--primary btn--block" href="#orcamento">{c.nav.cta}</a>
           </motion.nav>
         )}
       </AnimatePresence>

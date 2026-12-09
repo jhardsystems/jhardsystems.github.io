@@ -3,7 +3,6 @@ import { motion } from "motion/react";
 import HeroMark from "./HeroMark";
 import Magnetic from "./Magnetic";
 import { Typewriter } from "./Extras";
-import { waLink } from "../data";
 import { useCopy } from "../i18n";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -36,7 +35,7 @@ export default function Hero() {
           <p className="lead">{c.hero.lead}</p>
           <div className="btn-row">
             <Magnetic>
-              <a className="btn btn--primary" href={waLink(c.contact.waHello)} target="_blank" rel="noopener">{c.hero.cta} <Arrow /></a>
+              <a className="btn btn--primary" href="#orcamento">{c.hero.cta} <Arrow /></a>
             </Magnetic>
             <a className="btn btn--ghost" href="#projetos">{c.hero.secondary}</a>
           </div>

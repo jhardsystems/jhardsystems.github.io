@@ -3,7 +3,6 @@ import Logo from "./Logo";
 import Magnetic from "./Magnetic";
 import { Arrow } from "./Hero";
 import { SplitText } from "./Anim";
-import { waLink } from "../data";
 import { useCopy } from "../i18n";
 
 export default function Footer() {
@@ -15,7 +14,7 @@ export default function Footer() {
           <h2><SplitText text={c.footer.h} by="word" /></h2>
           <p>{c.footer.p}</p>
           <Magnetic strength={0.3}>
-            <motion.a className="btn btn--primary btn--xl" href={waLink(c.contact.waHello)} target="_blank" rel="noopener" whileTap={{ scale: 0.98 }}>
+            <motion.a className="btn btn--primary btn--xl" href="#orcamento" whileTap={{ scale: 0.98 }}>
               {c.nav.cta} <Arrow />
             </motion.a>
           </Magnetic>
