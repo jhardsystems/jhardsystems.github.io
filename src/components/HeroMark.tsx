@@ -4,7 +4,7 @@ import type { MarkScene } from "../three/markScene";
 
 // Decide como correr a cena 3D: "full" em computadores com rato, "lite" em telemóveis capazes
 // (menos peças, sem refração), ou nada: com "reduzir movimento", sem WebGL2 ou em aparelhos fracos
-// fica a imagem estática, que aparece logo.
+// não se mostra nada (a antiga imagem estática da marca foi retirada).
 function mode3D(): "full" | "lite" | null {
   if (typeof window === "undefined") return null;
   if (new URLSearchParams(location.search).has("sem3d")) return null;
@@ -25,12 +25,12 @@ export default function HeroMark() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<MarkScene | null>(null);
   const [ready, setReady] = useState(false);
+  const [mode] = useState(mode3D);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (v) => sceneRef.current?.setScroll(v / window.innerHeight));
 
   useEffect(() => {
-    const mode = mode3D();
     if (!mode || !canvasRef.current) return;
     let alive = true;
     const canvas = canvasRef.current;
@@ -48,11 +48,11 @@ export default function HeroMark() {
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };
-  }, []);
+  }, [mode]);
 
+  if (!mode) return null;
   return (
     <div className="mark3d" aria-hidden="true">
-      <img className={`mark3d__poster${ready ? " is-hidden" : ""}`} src="img/jh-3d.webp" width={1000} height={1000} alt="" fetchPriority="low" />
       <canvas ref={canvasRef} className={`mark3d__canvas${ready ? " is-ready" : ""}`} />
     </div>
   );
