@@ -208,7 +208,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .price { display: flex; align-items: baseline; gap: 6px; margin-top: 22px; }
 .price strong { font-size: 54px; letter-spacing: -.05em; font-weight: 600; line-height: 1; }
 .price span { color: var(--muted); font-size: 15px; }
-.plan__note { font-size: 14px; color: var(--faint); margin-top: 8px; }
+.plan__note { display: inline-block; align-self: flex-start; font-size: 14px; font-weight: 600; color: var(--accent-text); background: rgba(47,91,255,.14); padding: 4px 12px; border-radius: 999px; margin-top: 18px; }
 .plan ul { margin: 26px 0 30px; display: grid; gap: 12px; font-size: 15px; }
 .plan li { display: flex; gap: 10px; }
 .plan li svg { width: 18px; height: 18px; color: var(--accent-text); flex: none; margin-top: 3px; }
@@ -490,16 +490,15 @@ fbq('init','SEU_PIXEL_ID'); fbq('track','PageView');
   <section class="sec" id="precos">
     <div class="wrap">
       <div class="center">
-        <p class="eyebrow rv">Preços</p>
-        <h2 class="rv rv-d1">Simples. Fixo. Sem surpresas.</h2>
-        <p class="sec__lead rv rv-d2">Paga-se ao mês e cancela-se quando quiseres. Fazemos a configuração inicial contigo.</p>
+        <p class="eyebrow rv">Planos</p>
+        <h2 class="rv rv-d1">Um plano à medida<br>do teu negócio.</h2>
+        <p class="sec__lead rv rv-d2">Mensalidade fixa, sem comissões e sem fidelização. Diz-nos como trabalhas e enviamos-te o orçamento pelo WhatsApp, sem compromisso.</p>
       </div>
       <div class="plans">
         <article class="plan rv">
           <h3>Essencial</h3>
           <p class="plan__for">Para quem trabalha sozinho.</p>
-          <div class="price"><strong>29 €</strong><span>/mês</span></div>
-          <p class="plan__note">1 profissional</p>
+                    <p class="plan__note">1 profissional</p>
           <ul>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Site com marcações online</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Painel de gestão</li>
@@ -507,14 +506,13 @@ fbq('init','SEU_PIXEL_ID'); fbq('track','PageView');
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Alojamento, segurança e atualizações</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Suporte por WhatsApp</li>
           </ul>
-          <a class="btn btn--ghost" data-wa data-plan="Essencial" href="https://wa.me/351928411213">Começar com o Essencial</a>
+          <a class="btn btn--ghost" data-wa data-plan="Essencial" href="https://wa.me/351928411213">Pedir orçamento</a>
         </article>
         <article class="plan plan--hot rv rv-d1">
           <span class="plan__tag">Recomendado</span>
           <h3>Equipa</h3>
           <p class="plan__for">Para barbearias e salões com equipa.</p>
-          <div class="price"><strong>39 €</strong><span>/mês</span></div>
-          <p class="plan__note">Até 5 profissionais</p>
+                    <p class="plan__note">Até 5 profissionais</p>
           <ul>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tudo do Essencial</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Agenda por profissional</li>
@@ -522,23 +520,21 @@ fbq('init','SEU_PIXEL_ID'); fbq('track','PageView');
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ligação ao teu domínio</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ajustes ao site incluídos</li>
           </ul>
-          <a class="btn btn--primary" data-wa data-plan="Equipa" href="https://wa.me/351928411213">Começar com o Equipa</a>
+          <a class="btn btn--primary" data-wa data-plan="Equipa" href="https://wa.me/351928411213">Pedir orçamento</a>
         </article>
         <article class="plan rv rv-d2">
           <h3>À medida</h3>
           <p class="plan__for">Várias lojas, clínicas ou funcionalidades próprias.</p>
-          <div class="price"><strong>Falamos</strong></div>
-          <p class="plan__note">Orçamento sem compromisso</p>
+          <p class="plan__note">Mais de 5 profissionais</p>
           <ul>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mais de 5 profissionais</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Várias moradas</li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Várias moradas</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Integrações e funcionalidades novas</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Migração da tua agenda atual</li>
           </ul>
           <a class="btn btn--ghost" data-wa data-plan="À medida" href="https://wa.me/351928411213">Pedir orçamento</a>
         </article>
       </div>
-      <p class="fine">Sem comissões por marcação. Sem fidelização. O cliente paga no teu espaço, como já faz hoje.</p>
+      <p class="fine">Sem comissões por marcação. Sem fidelização. Os teus clientes continuam a pagar no teu espaço, como hoje.</p>
     </div>
   </section>
 
@@ -598,7 +594,7 @@ fbq('init','SEU_PIXEL_ID'); fbq('track','PageView');
   var H = {
     whatsapp: ['Ainda marcas clientes <span class="grad">por WhatsApp?</span>', "Dá aos teus clientes um link. Escolhem o serviço e a hora livre, e fica marcado. Sem conversas a meio da noite, por um preço fixo e sem comissões."],
     painel: ['O teu dia inteiro <span class="grad">num só ecrã.</span>', "Vês quem vem, a que horas e com quem. Os clientes marcam sozinhos no teu site e tu confirmas ou cancelas com um toque, no telemóvel."],
-    preco: ['Marcações online <span class="grad">sem comissões.</span>', "Site com o nome do teu negócio, marcações 24 horas por dia e painel de gestão. A partir de 29 € por mês, sem fidelização."]
+    preco: ['Marcações online <span class="grad">sem comissões.</span>', "Site com o nome do teu negócio, marcações 24 horas por dia e painel de gestão. Mensalidade fixa, sem fidelização."]
   };
   if (H[v]) { document.querySelector("[data-h1]").innerHTML = H[v][0]; document.querySelector(".hero__lead").textContent = H[v][1]; }
   var track = function (ev) { if (window.fbq) window.fbq("track", ev); };
@@ -608,7 +604,7 @@ fbq('init','SEU_PIXEL_ID'); fbq('track','PageView');
   document.querySelectorAll("[data-wa]").forEach(function (a) {
     var plan = a.getAttribute("data-plan");
     var msg = plan
-      ? "Olá! Vi a JHARD Agenda e tenho interesse no plano " + plan + ". O meu negócio é: "
+      ? "Olá! Vi a JHARD Agenda e queria um orçamento para o plano " + plan + ". O meu negócio é: "
       : "Olá! Vi a JHARD Agenda e gostava de ver como fica no meu negócio. O meu negócio é: ";
     a.href = base + encodeURIComponent(msg);
     a.target = "_blank"; a.rel = "noopener";
