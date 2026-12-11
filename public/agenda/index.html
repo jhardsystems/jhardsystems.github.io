@@ -62,7 +62,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* cabeçalho */
 .nav { position: sticky; top: 0; z-index: 40; backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); background: rgba(11, 13, 17, .72); border-bottom: 1px solid transparent; transition: border-color .3s; }
 .nav.is-scrolled { border-bottom-color: var(--line); }
-.nav__in { display: flex; align-items: center; gap: 24px; height: 68px; }
+.nav__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
 .brand { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; text-decoration: none; font-size: 18px; }
 .brand b { font-weight: 600; color: var(--muted); }
 .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; flex: none; }
@@ -84,6 +84,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .grad { background: linear-gradient(180deg, #fff 10%, #a9b6ff 120%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero__lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); max-width: 640px; margin: 26px auto 0; }
 .hero .btn-row { justify-content: center; margin-top: 36px; }
+.hero .btn--primary { height: 60px; padding: 0 30px; font-size: 17px; }
+@media (max-width: 520px) { .hero .btn--primary { width: 100%; white-space: normal; text-align: center; font-size: 16px; padding: 0 18px; } }
+.hero__demo { margin-top: 16px; font-size: 15px; color: var(--muted); }
+.hero__demo a { color: var(--accent-text); }
 .ticks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 22px; font-size: 14px; color: var(--muted); }
 .ticks li { display: inline-flex; align-items: center; gap: 8px; }
 .ticks svg { width: 16px; height: 16px; color: var(--ok); }
@@ -249,6 +253,12 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
   .marquee__track [aria-hidden] { display: none; }
 }
 </style>
+<!-- Meta Pixel: quando tiveres o ID do Pixel (Gestor de Eventos da Meta), retira o comentário e troca SEU_PIXEL_ID.
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','SEU_PIXEL_ID'); fbq('track','PageView');
+</script>
+-->
 </head>
 <body>
 <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
@@ -265,13 +275,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="21" height="21"><path d="M17 10v19a7 7 0 0 1-7 7" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><path d="M26 10v26M38 10v26M26 23h12" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg></span>
       <span>JHARD <b>Agenda</b></span>
     </a>
-    <nav class="nav__links" aria-label="Secções">
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#funcionalidades">Funcionalidades</a>
-      <a href="#precos">Preços</a>
-      <a href="#duvidas">Dúvidas</a>
-    </nav>
-    <a class="btn btn--primary btn--small" data-wa href="https://wa.me/351928411213"><span class="long">Pedir demonstração</span><span class="short">Demonstração</span></a>
+    <a class="btn btn--primary btn--small" data-wa href="https://wa.me/351928411213"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="long">Falar no WhatsApp</span><span class="short">WhatsApp</span></a>
   </div>
 </header>
 
@@ -281,12 +285,12 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
     <div class="wrap">
       <div class="hero__copy">
         <span class="pill rv"><b>Novo</b> Para barbearias, salões<span class="long">, estética</span> e clínicas</span>
-        <h1 class="rv rv-d1"><span class="grad">Os teus clientes marcam sozinhos.</span><br>Tu só tens de trabalhar.</h1>
+        <h1 class="rv rv-d1" data-h1><span class="grad">Os teus clientes marcam sozinhos.</span><br>Tu só tens de trabalhar.</h1>
         <p class="hero__lead rv rv-d2">Um site com marcações online e um painel simples para gerir o dia. Com o nome do teu negócio, a funcionar 24 horas por dia, por um preço fixo e sem comissões por marcação.</p>
         <div class="btn-row rv rv-d3">
           <a class="btn btn--primary" data-wa href="https://wa.me/351928411213"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero ver como fica no meu negócio</a>
-          <a class="btn btn--ghost" href="https://doublea.izabela-alves.online/" target="_blank" rel="noopener">Experimentar a demonstração<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
+        <p class="hero__demo rv rv-d3">ou <a href="https://doublea.izabela-alves.online/" target="_blank" rel="noopener" data-demo>experimenta a demonstração ao vivo</a>, como se fosses um cliente</p>
         <ul class="ticks rv rv-d3">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sem comissões</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sem fidelização</li>
@@ -469,7 +473,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Painel com agenda, profissionais, horário e folgas</span></li>
         </ul>
         <div class="btn-row">
-          <a class="btn btn--ghost" href="https://doublea.izabela-alves.online/" target="_blank" rel="noopener">Abrir a demonstração<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="https://doublea.izabela-alves.online/" target="_blank" rel="noopener" data-demo>Abrir a demonstração<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
       <div class="case__media rv rv-d1">
@@ -565,7 +569,6 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
       <p>Fala connosco no WhatsApp. Mostramos-te a demonstração e como fica com o nome e os serviços do teu negócio.</p>
       <div class="btn-row">
         <a class="btn btn--primary" data-wa href="https://wa.me/351928411213"><svg aria-hidden="true"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
-        <a class="btn btn--ghost" href="https://doublea.izabela-alves.online/" target="_blank" rel="noopener">Ver a demonstração</a>
       </div>
     </div>
   </section>
@@ -583,13 +586,24 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
 </footer>
 
 <div class="mbar" data-mbar>
-  <a class="btn btn--ghost" href="#precos">Preços</a>
-  <a class="btn btn--primary" data-wa href="https://wa.me/351928411213"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn btn--primary" data-wa href="https://wa.me/351928411213"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero ver no meu negócio</a>
 </div>
 
 <script>
 (function () {
   // Mensagem pronta no WhatsApp (com o plano, quando o botão é de um plano)
+  // Mensagem do anúncio = mensagem da página. ?v=whatsapp|painel|preco (ou utm_content=criativo-2/3/4)
+  var qs = new URLSearchParams(location.search);
+  var v = qs.get("v") || ({ "criativo-2": "whatsapp", "criativo-3": "painel", "criativo-4": "preco" })[qs.get("utm_content")] || "";
+  var H = {
+    whatsapp: ['Ainda marcas clientes <span class="grad">por WhatsApp?</span>', "Dá aos teus clientes um link. Escolhem o serviço e a hora livre, e fica marcado. Sem conversas a meio da noite, por um preço fixo e sem comissões."],
+    painel: ['O teu dia inteiro <span class="grad">num só ecrã.</span>', "Vês quem vem, a que horas e com quem. Os clientes marcam sozinhos no teu site e tu confirmas ou cancelas com um toque, no telemóvel."],
+    preco: ['Marcações online <span class="grad">sem comissões.</span>', "Site com o nome do teu negócio, marcações 24 horas por dia e painel de gestão. A partir de 29 € por mês, sem fidelização."]
+  };
+  if (H[v]) { document.querySelector("[data-h1]").innerHTML = H[v][0]; document.querySelector(".hero__lead").textContent = H[v][1]; }
+  var track = function (ev) { if (window.fbq) window.fbq("track", ev); };
+  document.querySelectorAll("[data-demo]").forEach(function (a) { a.addEventListener("click", function () { track("ViewContent"); }); });
+
   var base = "https://wa.me/351928411213?text=";
   document.querySelectorAll("[data-wa]").forEach(function (a) {
     var plan = a.getAttribute("data-plan");
@@ -598,13 +612,14 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
       : "Olá! Vi a JHARD Agenda e gostava de ver como fica no meu negócio. O meu negócio é: ";
     a.href = base + encodeURIComponent(msg);
     a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", function () { track("Contact"); });
   });
 
   var nav = document.querySelector(".nav"), mbar = document.querySelector("[data-mbar]");
   function onScroll() {
     var y = window.scrollY;
     nav.classList.toggle("is-scrolled", y > 8);
-    mbar.classList.toggle("is-on", y > 600);
+    mbar.classList.toggle("is-on", y > 480);
   }
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
